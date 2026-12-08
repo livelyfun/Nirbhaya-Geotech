@@ -40,10 +40,10 @@ export function SiteHeader() {
             priority
           />
           <div className="flex flex-col leading-none">
-            <span className="font-display text-base sm:text-lg font-semibold tracking-[0.06em] text-white group-hover:text-[#E10600] transition-colors">
+            <span className="font-display text-base sm:text-lg font-semibold tracking-[0.06em] text-white group-hover:text-[#E10600] transition-colors hero-subtext-shadow">
               NIRBHAYA GEOTECH
             </span>
-            <span className="mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#8E8E8E]">
+            <span className="mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#8E8E8E] hero-subtext-shadow">
               Engineering Company Pvt. Ltd.
             </span>
           </div>
@@ -58,7 +58,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative py-2 text-sm font-medium transition-colors ${
+                  className={`relative py-2 text-sm font-medium transition-colors hero-subtext-shadow ${
                     active
                       ? "text-white border-b-2 border-[#E10600]"
                       : "text-[#D1D1D1] hover:text-white"
@@ -102,7 +102,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between py-3.5 text-sm transition-colors ${
+                  className={`flex items-center justify-between py-3.5 text-sm transition-colors hero-subtext-shadow ${
                     active
                       ? "text-white font-semibold"
                       : "text-[#D1D1D1] font-medium hover:text-white"
