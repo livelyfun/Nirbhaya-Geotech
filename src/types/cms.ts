@@ -1,0 +1,150 @@
+export type ProjectSector =
+  | "Bridge & Highway"
+  | "Hydropower"
+  | "High-Rise & Commercial"
+  | "Slope & Landslide";
+
+export type LabTestCategory =
+  | "Soil Mechanics"
+  | "Rock Mechanics"
+  | "Field Investigation"
+  | "Geophysical";
+
+export interface MediaAsset {
+  /** Local fallback path in /public during Phase 1 or full URL in Phase 2 */
+  url: string;
+  /** Cloudinary public_id (populated when CMS + Cloudinary media uploads are wired) */
+  publicId?: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface SiteSettings {
+  companyName: string;
+  shortName: string;
+  tagline: string;
+  description: string;
+  registrationNote: string;
+  address: {
+    line1: string;
+    city: string;
+    country: string;
+  };
+  contact: {
+    phonePrimary: string;
+    phoneSecondary: string;
+    email: string;
+    officeHours: string;
+  };
+  heroStats: Array<{
+    value: string;
+    label: string;
+    unit?: string;
+  }>;
+  standards: Array<{
+    code: string;
+    authority: string;
+    scope: string;
+  }>;
+}
+
+export interface Service {
+  id: string;
+  index: string;
+  slug: string;
+  title: string;
+  shortTitle: string;
+  summary: string;
+  description: string;
+  iconName:
+    | "drill"
+    | "mountain"
+    | "flask"
+    | "layers"
+    | "building"
+    | "waves";
+  featured: boolean;
+  standards: string[];
+  fieldMethods: string[];
+  deliverables: string[];
+  equipmentUsed: string[];
+  idealFor: string[];
+  image: MediaAsset;
+}
+
+export interface Project {
+  id: string;
+  slug: string;
+  title: string;
+  client: string;
+  location: string;
+  sector: ProjectSector;
+  year: string;
+  featured: boolean;
+  boreholes: number;
+  maxDepthMeters: number;
+  summary: string;
+  challenge: string;
+  methodology: string;
+  outcome: string;
+  standards: string[];
+  keyFindings: Array<{
+    parameter: string;
+    value: string;
+  }>;
+  image: MediaAsset;
+}
+
+export interface LabTestItem {
+  id: string;
+  code: string;
+  name: string;
+  category: LabTestCategory;
+  standard: string;
+  sampleType: string;
+  turnaroundDays: string;
+  application: string;
+}
+
+export interface EquipmentItem {
+  id: string;
+  name: string;
+  category: string;
+  modelSpec: string;
+  capacity: string;
+  quantity: string;
+  application: string;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  credentials: string;
+  experienceYears: number;
+  specialization: string;
+  bio: string;
+}
+
+export interface ProcessStep {
+  step: string;
+  code: string;
+  title: string;
+  summary: string;
+  deliverable: string;
+}
+
+export interface InquiryPayload {
+  fullName: string;
+  organization: string;
+  email: string;
+  phone: string;
+  serviceSlug: string;
+  sector: ProjectSector | "Other Infrastructure";
+  siteLocation: string;
+  estimatedBoreholes: string;
+  targetDepth: string;
+  timeline: string;
+  scopeNotes: string;
+}
