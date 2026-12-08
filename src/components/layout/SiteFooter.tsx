@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { getServices, getSiteSettings } from "@/lib/cms/repository";
 
 export async function SiteFooter() {
@@ -13,155 +12,160 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="bg-[#0B0D10] text-stone-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
+    <footer className="logo-facets text-[#D1D1D1] border-t-2 border-[#E10600]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3.5">
-              <div className="h-14 w-16 rounded-sm bg-[#12151A] border border-white/15 p-1 flex items-center justify-center">
-                <Image
-                  src="/brand/logo-transparent.png"
-                  alt="Nirbhaya Geotech Engineering Logo"
-                  width={64}
-                  height={56}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div>
-                <p className="font-display text-lg font-bold text-white tracking-tight">
+            <Link href="/" className="inline-flex items-center gap-4">
+              <Image
+                src="/brand/logo-transparent.png"
+                alt="Nirbhaya Geotech Engineering Logo"
+                width={68}
+                height={54}
+                className="h-14 w-auto object-contain"
+              />
+              <div className="leading-none">
+                <p className="font-display text-base sm:text-lg font-semibold text-white tracking-[0.06em]">
                   NIRBHAYA GEOTECH
                 </p>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-400">
+                <p className="mt-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#8E8E8E]">
                   Engineering Company Pvt. Ltd.
                 </p>
               </div>
             </Link>
 
-            <p className="text-sm leading-relaxed text-stone-400 max-w-sm">
+            <p className="text-sm leading-relaxed text-[#D1D1D1] max-w-sm">
               {settings.description}
             </p>
 
-            <div className="inline-flex items-center gap-2 rounded-sm border border-white/10 bg-[#12151A] px-3 py-2 text-xs font-mono text-stone-300">
-              <ShieldCheck className="h-4 w-4 text-[#D91E1E] shrink-0" />
-              <span>{settings.registrationNote}</span>
-            </div>
+            <p className="pt-3 text-xs text-[#8E8E8E] border-t border-[#262626] max-w-sm">
+              {settings.registrationNote}
+            </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Navigation */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-white">
-              Navigation
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
+              Practice
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm text-[#D1D1D1]">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">
-                  Geotechnical Services
+                <Link
+                  href="/services"
+                  className="hover:text-white transition-colors"
+                >
+                  Services
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-white transition-colors">
-                  Project Portfolio
+                <Link
+                  href="/projects"
+                  className="hover:text-white transition-colors"
+                >
+                  Case Studies
                 </Link>
               </li>
               <li>
-                <Link href="/laboratory" className="hover:text-white transition-colors">
-                  Soil &amp; Rock Laboratory
+                <Link
+                  href="/laboratory"
+                  className="hover:text-white transition-colors"
+                >
+                  Soil &amp; Rock Lab
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link
+                  href="/about"
+                  className="hover:text-white transition-colors"
+                >
                   About &amp; Leadership
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link
+                  href="/contact"
+                  className="hover:text-white transition-colors"
+                >
                   Request Proposal
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Core Services */}
+          {/* Practice Areas */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-white">
-              Core Capabilities
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
+              Disciplines
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm text-[#D1D1D1]">
               {services.map((service) => (
                 <li key={service.id}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="hover:text-white transition-colors inline-flex items-center gap-2"
+                    className="hover:text-white transition-colors"
                   >
-                    <span className="font-mono text-[11px] text-[#D91E1E]">
-                      {service.index}
-                    </span>
-                    <span>{service.shortTitle}</span>
+                    {service.shortTitle}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Engineering Desk */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-white">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
               Engineering Desk
             </h3>
-            <ul className="space-y-3 text-sm text-stone-400">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#D91E1E] shrink-0 mt-0.5" />
-                <span>
-                  {settings.address.line1}, {settings.address.city},{" "}
-                  {settings.address.country}
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 text-[#D91E1E] shrink-0 mt-0.5" />
-                <div className="flex flex-col">
-                  <a
-                    href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    {settings.contact.phonePrimary}
-                  </a>
-                  <a
-                    href={`tel:${settings.contact.phoneSecondary.replace(/[^+\d]/g, "")}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    {settings.contact.phoneSecondary}
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="h-4 w-4 text-[#D91E1E] shrink-0 mt-0.5" />
+            <address className="not-italic space-y-3 text-sm text-[#D1D1D1]">
+              <p>
+                {settings.address.line1}
+                <br />
+                {settings.address.city}, {settings.address.country}
+              </p>
+              <div className="flex flex-col space-y-1">
+                <a
+                  href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {settings.contact.phonePrimary}
+                </a>
+                <a
+                  href={`tel:${settings.contact.phoneSecondary.replace(/[^+\d]/g, "")}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {settings.contact.phoneSecondary}
+                </a>
+              </div>
+              <p>
                 <a
                   href={`mailto:${settings.contact.email}`}
                   className="hover:text-white transition-colors break-all"
                 >
                   {settings.contact.email}
                 </a>
-              </li>
-            </ul>
-            <p className="text-xs font-mono text-stone-500 pt-1">
-              {settings.contact.officeHours}
-            </p>
+              </p>
+              <p className="text-xs text-[#8E8E8E] pt-1">
+                {settings.contact.officeHours}
+              </p>
+            </address>
           </div>
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+        <div className="mt-14 pt-6 border-t border-[#262626] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8E8E8E]">
           <p>
-            © {new Date().getFullYear()} {settings.companyName}. All rights reserved.
+            © {new Date().getFullYear()} {settings.companyName}. All rights
+            reserved.
           </p>
-          <p className="font-mono tracking-wider uppercase text-[11px]">
-            Subsurface Investigation • Soil &amp; Rock Mechanics • Foundation Engineering
+          <p>
+            Subsurface Investigation · Soil &amp; Rock Mechanics · Foundation
+            Engineering
           </p>
         </div>
       </div>

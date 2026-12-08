@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { LabTestCategory, LabTestItem } from "@/types/cms";
 
@@ -36,9 +36,13 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
 
   return (
     <div className="space-y-6">
-      {/* Category Filters & Search */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter laboratory tests by discipline">
+      {/* Category Tabs & Search */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-[#E0E0E0] pb-3">
+        <div
+          className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          role="tablist"
+          aria-label="Filter laboratory tests by discipline"
+        >
           {CATEGORIES.map((item) => {
             const active = category === item;
             return (
@@ -48,10 +52,10 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(item)}
-                className={`px-3.5 py-2 rounded-sm font-mono text-xs uppercase tracking-wider transition-colors ${
+                className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors ${
                   active
-                    ? "bg-[#D91E1E] text-white border border-[#D91E1E]"
-                    : "bg-white text-[#2C3440] border border-[#E2DFD7] hover:border-[#0B0D10]"
+                    ? "border-[#E10600] text-[#0A0A0A]"
+                    : "border-transparent text-[#666666] hover:text-[#0A0A0A]"
                 }`}
               >
                 {item}
@@ -61,42 +65,40 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
         </div>
 
         <div className="relative w-full lg:w-80">
-          <Search className="h-4 w-4 text-[#5A6472] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-4 w-4 text-[#666666] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter by test name or IS/ASTM code..."
             aria-label="Filter laboratory tests"
-            className="w-full rounded-sm border border-[#E2DFD7] bg-white pl-9 pr-3 py-2 text-sm text-[#111418] placeholder:text-[#87919E] focus:outline-none focus:border-[#0B0D10]"
+            className="w-full border-b border-[#C8C8C8] bg-transparent pl-6 pr-2 py-2 text-sm text-[#0A0A0A] placeholder:text-[#666666] focus:outline-none focus:border-[#0A0A0A]"
           />
         </div>
       </div>
 
       {/* Count bar */}
-      <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#5A6472]">
-        <span>
-          {filtered.length} Standardized Test Methods Displayed
-        </span>
-        {(category !== "All" || search) ? (
+      <div className="flex items-center justify-between text-xs text-[#666666]">
+        <span>{filtered.length} standardized test methods displayed</span>
+        {category !== "All" || search ? (
           <button
             type="button"
             onClick={() => {
               setCategory("All");
               setSearch("");
             }}
-            className="text-[#D91E1E] hover:underline"
+            className="text-[#CC0000] font-semibold hover:underline"
           >
-            Clear Filter
+            Clear filter
           </button>
         ) : null}
       </div>
 
-      {/* Desktop Table */}
-      <div className="hidden md:block overflow-x-auto rounded-sm border border-[#E2DFD7] bg-white">
+      {/* Desktop Architectural Table */}
+      <div className="hidden md:block overflow-x-auto bg-white border-b border-[#E0E0E0]">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#0B0D10] text-white font-mono text-[11px] uppercase tracking-wider">
+            <tr className="bg-[#F3F3F3] border-y border-[#0A0A0A] text-[#0A0A0A] text-xs font-semibold uppercase tracking-[0.08em]">
               <th className="py-3.5 px-4">Code</th>
               <th className="py-3.5 px-4">Test Method</th>
               <th className="py-3.5 px-4">Discipline</th>
@@ -105,35 +107,32 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
               <th className="py-3.5 px-4">Turnaround</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F0EEE9] text-sm">
+          <tbody className="divide-y divide-[#E0E0E0] text-sm">
             {filtered.map((test) => (
               <tr
                 key={test.id}
-                className="hover:bg-[#F8F7F4] transition-colors align-top"
+                className="hover:bg-[#F3F3F3]/70 transition-colors align-top"
               >
-                <td className="py-4 px-4 font-mono text-xs font-semibold text-[#D91E1E] whitespace-nowrap">
+                <td className="py-4 px-4 font-mono text-xs font-medium text-[#CC0000] whitespace-nowrap">
                   {test.code}
                 </td>
                 <td className="py-4 px-4">
-                  <p className="font-semibold text-[#111418]">{test.name}</p>
-                  <p className="mt-1 text-xs text-[#5A6472]">{test.application}</p>
+                  <p className="font-semibold text-[#0A0A0A]">{test.name}</p>
+                  <p className="mt-1 text-xs text-[#383838]">
+                    {test.application}
+                  </p>
                 </td>
-                <td className="py-4 px-4 whitespace-nowrap">
-                  <span className="inline-flex rounded-sm bg-[#F0EEE9] px-2.5 py-1 font-mono text-[11px] text-[#2C3440]">
-                    {test.category}
-                  </span>
+                <td className="py-4 px-4 whitespace-nowrap text-xs text-[#383838]">
+                  {test.category}
                 </td>
-                <td className="py-4 px-4 font-mono text-xs text-[#111418] whitespace-nowrap">
+                <td className="py-4 px-4 font-mono text-xs text-[#0A0A0A] whitespace-nowrap">
                   {test.standard}
                 </td>
-                <td className="py-4 px-4 text-xs text-[#2C3440]">
+                <td className="py-4 px-4 text-xs text-[#383838]">
                   {test.sampleType}
                 </td>
-                <td className="py-4 px-4 font-mono text-xs text-[#2C3440] whitespace-nowrap">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-[#D91E1E]" />
-                    {test.turnaroundDays}
-                  </span>
+                <td className="py-4 px-4 font-mono text-xs text-[#0A0A0A] whitespace-nowrap">
+                  {test.turnaroundDays}
                 </td>
               </tr>
             ))}
@@ -141,39 +140,38 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
         </table>
       </div>
 
-      {/* Mobile Cards */}
-      <div className="md:hidden space-y-3">
+      {/* Mobile Clean List View */}
+      <div className="md:hidden border-t border-[#E0E0E0] divide-y divide-[#E0E0E0]">
         {filtered.map((test) => (
-          <div
-            key={test.id}
-            className="rounded-sm border border-[#E2DFD7] bg-white p-4 space-y-2.5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold text-[#D91E1E]">
+          <div key={test.id} className="py-5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-mono font-medium text-[#CC0000]">
                 {test.code}
               </span>
-              <span className="rounded-sm bg-[#F0EEE9] px-2 py-0.5 font-mono text-[10px] uppercase text-[#2C3440]">
-                {test.category}
-              </span>
+              <span className="text-[#666666]">{test.category}</span>
             </div>
-            <h3 className="font-display font-bold text-[#111418] text-base">
+            <h3 className="font-sans text-base font-semibold text-[#0A0A0A]">
               {test.name}
             </h3>
-            <p className="text-xs text-[#5A6472] leading-relaxed">
+            <p className="text-xs text-[#383838] leading-relaxed">
               {test.application}
             </p>
-            <div className="pt-2 border-t border-[#F0EEE9] grid grid-cols-2 gap-2 text-xs">
+            <div className="pt-2 grid grid-cols-2 gap-3 text-xs">
               <div>
-                <span className="block font-mono text-[10px] uppercase text-[#87919E]">
+                <span className="block text-[11px] text-[#666666]">
                   Standard
                 </span>
-                <span className="font-mono text-[#111418]">{test.standard}</span>
+                <span className="font-mono text-[#0A0A0A]">
+                  {test.standard}
+                </span>
               </div>
               <div>
-                <span className="block font-mono text-[10px] uppercase text-[#87919E]">
+                <span className="block text-[11px] text-[#666666]">
                   Turnaround
                 </span>
-                <span className="font-mono text-[#111418]">{test.turnaroundDays}</span>
+                <span className="font-mono text-[#0A0A0A]">
+                  {test.turnaroundDays}
+                </span>
               </div>
             </div>
           </div>
@@ -181,8 +179,9 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-sm border border-[#E2DFD7] bg-white p-8 text-center text-sm text-[#5A6472]">
-          No laboratory or field test matches &ldquo;{search}&rdquo;. Try searching by IS 2720, ASTM, Triaxial, CBR, or ERT.
+        <div className="border-y border-[#E0E0E0] py-10 text-center text-sm text-[#383838]">
+          No laboratory or field test matches &ldquo;{search}&rdquo;. Try
+          searching by IS 2720, ASTM, Triaxial, CBR, or ERT.
         </div>
       ) : null}
     </div>

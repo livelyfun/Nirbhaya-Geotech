@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MediaImage } from "@/components/ui/MediaImage";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { getServices } from "@/lib/cms/repository";
 
 export const metadata: Metadata = {
@@ -17,94 +15,116 @@ export default async function ServicesPage() {
 
   return (
     <>
-      {/* Obsidian Page Banner */}
-      <section className="bg-[#0B0D10] text-white py-16 lg:py-20 border-b border-white/10 bg-engineering-grid-dark">
+      {/* Matte-Black Faceted Page Header */}
+      <section className="logo-facets text-white pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#262626]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Engineering Disciplines"
-            title="Specialized Geotechnical & Subsurface Services"
-            description="End-to-end subsurface intelligence combining rotary borehole drilling, wireline rock coring, calibrated central laboratory mechanics, and finite-element foundation design."
-            theme="dark"
-          />
+          <p className="mb-3.5 border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E10600]">
+            Practice Areas
+          </p>
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.025em] leading-[1.1] text-white max-w-3xl">
+            Geotechnical Services
+          </h1>
+          <p className="mt-4 text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed max-w-2xl">
+            End-to-end subsurface intelligence combining rotary borehole
+            drilling, wireline rock coring, calibrated central laboratory
+            mechanics, and finite-element foundation design.
+          </p>
+
+          {/* Horizontal Discipline Jump Bar */}
+          <nav
+            aria-label="Service disciplines"
+            className="mt-10 pt-5 border-t border-[#262626] flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs"
+          >
+            {services.map((service) => (
+              <a
+                key={service.id}
+                href={`#${service.slug}`}
+                className="inline-flex items-center gap-1.5 text-[#D1D1D1] hover:text-white transition-colors"
+              >
+                <span className="font-mono text-[#E10600]">{service.index}</span>
+                <span>{service.shortTitle}</span>
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      {/* Detailed Service Cards List */}
-      <section className="bg-[#F8F7F4] py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
+      {/* Alternating Editorial Service Spreads */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           {services.map((service, idx) => (
             <article
               key={service.id}
-              className="rounded-sm border border-[#E2DFD7] bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+              id={service.slug}
+              className="scroll-mt-24 py-14 lg:py-20 border-b border-[#E0E0E0] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
             >
               <div
-                className={`relative min-h-[260px] lg:min-h-[360px] lg:col-span-5 bg-[#12151A] ${
+                className={`lg:col-span-5 ${
                   idx % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
-                <MediaImage
-                  asset={service.image}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <span className="rounded-sm bg-[#0B0D10]/90 border border-white/15 px-2.5 py-1 font-mono text-xs text-white">
-                    DISCIPLINE // {service.index}
-                  </span>
-                  <div className="h-9 w-9 rounded-sm bg-[#D91E1E] text-white flex items-center justify-center">
-                    <ServiceIcon name={service.iconName} className="h-4 w-4" />
-                  </div>
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F3F3] border border-[#E0E0E0]">
+                  <MediaImage
+                    asset={service.image}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
                 </div>
               </div>
 
               <div
-                className={`lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between ${
+                className={`lg:col-span-7 space-y-6 ${
                   idx % 2 === 1 ? "lg:order-1" : ""
                 }`}
               >
-                <div>
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {service.standards.map((std) => (
-                      <span
-                        key={std}
-                        className="rounded-sm bg-[#F8F7F4] border border-[#E2DFD7] px-2.5 py-1 font-mono text-[11px] text-[#2C3440]"
-                      >
-                        {std}
-                      </span>
-                    ))}
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-medium text-[#CC0000] uppercase tracking-[0.12em]">
+                      Discipline {service.index}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#666666]">
+                      {service.standards.join(" · ")}
+                    </span>
                   </div>
 
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111418]">
+                  <h2 className="font-sans text-2xl sm:text-[1.85rem] font-semibold tracking-[-0.015em] leading-[1.18] text-[#0A0A0A]">
                     {service.title}
                   </h2>
 
-                  <p className="mt-3 text-sm sm:text-base text-[#5A6472] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#383838] leading-relaxed">
                     {service.description}
                   </p>
-
-                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {service.deliverables.slice(0, 4).map((del) => (
-                      <div key={del} className="flex items-start gap-2 text-xs text-[#2C3440]">
-                        <CheckCircle2 className="h-4 w-4 text-[#D91E1E] shrink-0 mt-0.5" />
-                        <span>{del}</span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-[#F0EEE9] flex flex-wrap items-center gap-4">
+                <div className="pt-4 border-t border-[#E0E0E0]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#666666] mb-3">
+                    Primary Deliverables
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#0A0A0A]">
+                    {service.deliverables.slice(0, 4).map((del) => (
+                      <li key={del} className="flex items-start gap-2.5">
+                        <span
+                          className="h-1.5 w-1.5 bg-[#E10600] mt-2 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{del}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center gap-6">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-2 rounded-sm bg-[#0B0D10] hover:bg-[#1B2028] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#0A0A0A] hover:bg-[#E10600] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
                   >
-                    Full Technical Scope
-                    <ArrowUpRight className="h-4 w-4" />
+                    Technical Scope
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link
                     href={`/contact?service=${service.slug}`}
-                    className="inline-flex items-center gap-2 rounded-sm border border-[#D91E1E] text-[#D91E1E] hover:bg-[#D91E1E] hover:text-white px-5 py-2.5 text-sm font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] underline underline-offset-4 decoration-[#C8C8C8] hover:decoration-[#E10600] hover:text-[#CC0000] transition-colors"
                   >
                     Request Proposal
                     <ArrowRight className="h-4 w-4" />

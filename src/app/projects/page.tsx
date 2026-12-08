@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ProjectsFilterGrid } from "@/components/projects/ProjectsFilterGrid";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getProjects } from "@/lib/cms/repository";
 
 export const metadata: Metadata = {
@@ -16,45 +15,52 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <section className="bg-[#0B0D10] text-white py-16 lg:py-20 border-b border-white/10 bg-engineering-grid-dark">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <SectionHeading
-            eyebrow="Infrastructure Portfolio"
-            title="Subsurface Investigation Case Studies"
-            description="Selected geotechnical exploration, diamond core drilling, and slope remediation mandates delivered for public infrastructure agencies and private developers."
-            theme="dark"
-          />
-
-          <div className="grid grid-cols-3 gap-4 shrink-0">
-            <div className="rounded-sm border border-white/15 bg-[#12151A] px-4 py-3">
-              <p className="font-display text-2xl font-bold text-white">
-                {projects.length}
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-stone-400">
-                Featured Cases
-              </p>
-            </div>
-            <div className="rounded-sm border border-white/15 bg-[#12151A] px-4 py-3">
-              <p className="font-display text-2xl font-bold text-white">
-                {totalBoreholes}
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-stone-400">
-                Case Boreholes
-              </p>
-            </div>
-            <div className="rounded-sm border border-white/15 bg-[#12151A] px-4 py-3">
-              <p className="font-display text-2xl font-bold text-[#D91E1E]">
-                -{maxDepth}m
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-stone-400">
-                Max Core Depth
-              </p>
-            </div>
+      <section className="logo-facets text-white pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#262626]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-7">
+            <p className="mb-3.5 border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E10600]">
+              Case Studies
+            </p>
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.025em] leading-[1.1] text-white">
+              Infrastructure Portfolio
+            </h1>
+            <p className="mt-4 text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed max-w-2xl">
+              Selected geotechnical exploration, diamond core drilling, and
+              slope remediation mandates delivered for public infrastructure
+              agencies and private developers.
+            </p>
           </div>
+
+          <dl className="lg:col-span-5 grid grid-cols-3 border-t lg:border-t-0 lg:border-l border-[#262626] pt-6 lg:pt-0 lg:pl-8 gap-4">
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#8E8E8E]">
+                Case Studies
+              </dt>
+              <dd className="mt-1 font-display text-2xl sm:text-3xl font-semibold text-white tabular-nums">
+                {projects.length}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#8E8E8E]">
+                Boreholes Logged
+              </dt>
+              <dd className="mt-1 font-display text-2xl sm:text-3xl font-semibold text-white tabular-nums">
+                {totalBoreholes}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#8E8E8E]">
+                Max Core Depth
+              </dt>
+              <dd className="mt-1 font-display text-2xl sm:text-3xl font-semibold text-[#E10600] tabular-nums">
+                {maxDepth} m
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section className="bg-[#F8F7F4] py-14 lg:py-20">
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <ProjectsFilterGrid projects={projects} />
         </div>

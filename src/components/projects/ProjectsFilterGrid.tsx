@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Layers, MapPin, Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { MediaImage } from "@/components/ui/MediaImage";
 import type { Project, ProjectSector } from "@/types/cms";
@@ -19,7 +19,9 @@ interface ProjectsFilterGridProps {
 }
 
 export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
-  const [selectedSector, setSelectedSector] = useState<"All" | ProjectSector>("All");
+  const [selectedSector, setSelectedSector] = useState<"All" | ProjectSector>(
+    "All"
+  );
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -38,10 +40,14 @@ export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
   }, [projects, selectedSector, query]);
 
   return (
-    <div className="space-y-8">
-      {/* Filter Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E2DFD7]">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by sector">
+    <div className="space-y-10">
+      {/* Underlined Editorial Filter Toolbar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-[#E0E0E0] pb-3">
+        <div
+          className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          role="tablist"
+          aria-label="Filter projects by sector"
+        >
           {SECTORS.map((sector) => {
             const active = selectedSector === sector;
             return (
@@ -51,10 +57,10 @@ export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedSector(sector)}
-                className={`px-3.5 py-2 rounded-sm text-xs font-mono uppercase tracking-wider transition-colors ${
+                className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors ${
                   active
-                    ? "bg-[#0B0D10] text-white border border-[#0B0D10]"
-                    : "bg-white text-[#2C3440] border border-[#E2DFD7] hover:border-[#0B0D10]"
+                    ? "border-[#E10600] text-[#0A0A0A]"
+                    : "border-transparent text-[#666666] hover:text-[#0A0A0A]"
                 }`}
               >
                 {sector}
@@ -64,22 +70,22 @@ export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="h-4 w-4 text-[#5A6472] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-4 w-4 text-[#666666] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search location, client, scope..."
             aria-label="Search projects"
-            className="w-full rounded-sm border border-[#E2DFD7] bg-white pl-9 pr-3 py-2 text-sm text-[#111418] placeholder:text-[#87919E] focus:outline-none focus:border-[#0B0D10]"
+            className="w-full border-b border-[#C8C8C8] bg-transparent pl-6 pr-2 py-2 text-sm text-[#0A0A0A] placeholder:text-[#666666] focus:outline-none focus:border-[#0A0A0A]"
           />
         </div>
       </div>
 
       {/* Results Count */}
-      <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#5A6472]">
+      <div className="flex items-center justify-between text-xs text-[#666666]">
         <span>
-          Showing {filtered.length} of {projects.length} Case Studies
+          Showing {filtered.length} of {projects.length} case studies
         </span>
         {selectedSector !== "All" || query ? (
           <button
@@ -88,78 +94,83 @@ export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
               setSelectedSector("All");
               setQuery("");
             }}
-            className="text-[#D91E1E] hover:underline"
+            className="text-[#CC0000] font-semibold hover:underline"
           >
-            Reset Filters
+            Reset filters
           </button>
         ) : null}
       </div>
 
-      {/* Project Cards */}
+      {/* 2-Column Editorial Portfolio Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-sm border border-[#E2DFD7] bg-white p-12 text-center">
-          <p className="font-display text-lg font-semibold text-[#111418]">
+        <div className="border-y border-[#E0E0E0] py-14 text-center">
+          <p className="font-sans text-xl font-semibold text-[#0A0A0A]">
             No projects match the current filter.
           </p>
-          <p className="mt-2 text-sm text-[#5A6472]">
-            Clear your search keyword or select All sectors to view the full geotechnical portfolio.
+          <p className="mt-2 text-sm text-[#383838]">
+            Clear your search keyword or select All to view the full geotechnical
+            portfolio.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           {filtered.map((project) => (
-            <Link
-              key={project.id}
-              href={`/projects/${project.slug}`}
-              className="strata-card group flex flex-col rounded-sm border border-[#E2DFD7] bg-white overflow-hidden hover:border-[#0B0D10] hover:shadow-lg"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#12151A]">
-                <MediaImage
-                  asset={project.image}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/70 via-transparent to-transparent" />
-                <div className="absolute top-3 left-3">
-                  <span className="inline-flex items-center rounded-sm bg-[#0B0D10]/90 backdrop-blur-sm border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+            <article key={project.id} className="group flex flex-col">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="block overflow-hidden bg-[#F3F3F3] border border-[#E0E0E0]"
+              >
+                <div className="relative aspect-[16/10] w-full">
+                  <MediaImage
+                    asset={project.image}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+              </Link>
+
+              <div className="mt-5 flex-1 flex flex-col space-y-2.5">
+                <p className="text-xs text-[#666666]">
+                  <span className="font-semibold text-[#CC0000]">
                     {project.sector}
                   </span>
-                </div>
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[11px] text-stone-200">
-                  <span className="inline-flex items-center gap-1">
-                    <Layers className="h-3.5 w-3.5 text-[#D91E1E]" />
-                    {project.boreholes} BH • -{project.maxDepthMeters}m Max
+                  {" · "}
+                  {project.year}
+                  {" · "}
+                  <span className="font-mono">
+                    {project.boreholes} BH / {project.maxDepthMeters}m
                   </span>
-                  <span>{project.year}</span>
-                </div>
-              </div>
+                </p>
 
-              <div className="flex-1 p-6 flex flex-col">
-                <div className="flex items-center gap-1.5 text-xs text-[#5A6472] mb-2">
-                  <MapPin className="h-3.5 w-3.5 text-[#D91E1E] shrink-0" />
-                  <span>{project.location}</span>
-                </div>
+                <h2 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.015em] text-[#0A0A0A] leading-snug">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="hover:text-[#CC0000] transition-colors"
+                  >
+                    {project.title}
+                  </Link>
+                </h2>
 
-                <h3 className="font-display text-lg font-bold text-[#111418] leading-snug group-hover:text-[#D91E1E] transition-colors">
-                  {project.title}
-                </h3>
+                <p className="text-xs text-[#666666]">
+                  {project.location} · {project.client}
+                </p>
 
-                <p className="mt-2.5 text-sm text-[#5A6472] leading-relaxed line-clamp-3 flex-1">
+                <p className="text-sm text-[#383838] leading-relaxed flex-1 pt-1">
                   {project.summary}
                 </p>
 
-                <div className="mt-5 pt-4 border-t border-[#F0EEE9] flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-[#2C3440]">
-                    {project.standards.slice(0, 2).join(" • ")}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#111418] group-hover:text-[#D91E1E] transition-colors">
-                    Case Study
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
+                <div className="pt-3">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] underline underline-offset-4 decoration-[#C8C8C8] hover:decoration-[#E10600] hover:text-[#CC0000] transition-colors"
+                  >
+                    Read Case Study
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       )}

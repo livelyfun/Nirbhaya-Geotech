@@ -1,5 +1,5 @@
 interface SectionHeadingProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   theme?: "light" | "dark";
@@ -14,32 +14,33 @@ export function SectionHeading({
   align = "left",
 }: SectionHeadingProps) {
   const isDark = theme === "dark";
-  const alignClasses =
-    align === "center" ? "mx-auto text-center items-center" : "items-start";
+  const isCentered = align === "center";
+  const alignClasses = isCentered
+    ? "mx-auto text-center items-center"
+    : "items-start";
 
   return (
     <div className={`flex flex-col max-w-2xl ${alignClasses}`}>
-      <div className="inline-flex items-center gap-2.5 mb-3">
-        <span className="h-[2px] w-7 bg-[#D91E1E]" aria-hidden="true" />
+      {eyebrow ? (
         <span
-          className={`font-mono text-xs font-medium uppercase tracking-[0.18em] ${
-            isDark ? "text-stone-300" : "text-[#5A6472]"
-          }`}
+          className={`mb-3.5 text-xs font-semibold uppercase tracking-[0.16em] ${
+            isCentered ? "" : "border-l-2 border-[#E10600] pl-3"
+          } ${isDark ? "text-[#E10600]" : "text-[#CC0000]"}`}
         >
           {eyebrow}
         </span>
-      </div>
+      ) : null}
       <h2
-        className={`font-display text-3xl sm:text-4xl font-bold tracking-tight leading-[1.12] ${
-          isDark ? "text-white" : "text-[#111418]"
+        className={`font-display text-2xl sm:text-[2.15rem] font-semibold tracking-[0.02em] leading-[1.16] ${
+          isDark ? "text-white" : "text-[#0A0A0A]"
         }`}
       >
         {title}
       </h2>
       {description ? (
         <p
-          className={`mt-4 text-base sm:text-lg leading-relaxed ${
-            isDark ? "text-stone-300" : "text-[#5A6472]"
+          className={`mt-3.5 text-base sm:text-[17px] leading-relaxed ${
+            isDark ? "text-[#D1D1D1]" : "text-[#383838]"
           }`}
         >
           {description}

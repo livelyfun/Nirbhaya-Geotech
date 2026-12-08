@@ -1,33 +1,31 @@
 import Link from "next/link";
-import { ArrowLeft, Compass } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="bg-[#0B0D10] text-white py-28 bg-engineering-grid-dark">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center space-y-6">
-        <div className="inline-flex h-14 w-14 items-center justify-center rounded-sm bg-[#12151A] border border-white/15 mx-auto">
-          <Compass className="h-7 w-7 text-[#D91E1E]" />
-        </div>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D91E1E]">
-          Error 404 // Survey Coordinate Not Found
+    <section className="logo-facets text-white py-28 lg:py-36">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 space-y-6">
+        <p className="border-l-2 border-[#E10600] pl-3 font-mono text-xs uppercase tracking-[0.16em] text-[#E10600]">
+          404
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-white">
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[0.025em] text-white">
           Page Not Found
         </h1>
-        <p className="text-stone-300 text-base max-w-lg mx-auto">
-          The geotechnical report, service discipline, or project page you requested could not be located.
+        <p className="text-base text-[#D1D1D1] max-w-lg leading-relaxed">
+          The geotechnical report, service discipline, or project page you
+          requested could not be located.
         </p>
-        <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+        <div className="pt-4 flex flex-wrap items-center gap-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-sm bg-[#D91E1E] hover:bg-[#B81818] px-5 py-3 text-sm font-semibold text-white transition-colors"
+            className="inline-flex items-center gap-2 bg-[#E10600] hover:bg-[#B80400] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-3.5 w-3.5" />
             Return Home
           </Link>
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 rounded-sm border border-white/20 hover:border-white/50 px-5 py-3 text-sm font-semibold text-white transition-colors"
+            className="text-sm font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#E10600] transition-colors"
           >
             Explore Services
           </Link>

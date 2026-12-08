@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Layers,
-  MapPin,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { getProjectBySlug, getProjects } from "@/lib/cms/repository";
 
@@ -52,193 +45,174 @@ export default async function ProjectDetailPage({
 
   return (
     <>
-      {/* Obsidian Header Banner */}
-      <section className="bg-[#0B0D10] text-white py-14 lg:py-20 border-b border-white/10 bg-engineering-grid-dark">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-stone-400 hover:text-white transition-colors mb-6"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Project Portfolio
-          </Link>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-sm bg-[#D91E1E] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-white font-semibold">
-                  {project.sector}
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-stone-300">
-                  <MapPin className="h-3.5 w-3.5 text-[#D91E1E]" />
-                  {project.location}
-                </span>
-                <span className="font-mono text-xs text-stone-400">
-                  YEAR // {project.year}
-                </span>
-              </div>
-
-              <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white">
-                {project.title}
-              </h1>
-
-              <p className="text-base sm:text-lg text-stone-300 leading-relaxed">
-                {project.summary}
-              </p>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full rounded-sm overflow-hidden border border-white/15 bg-[#12151A]">
-                <MediaImage
-                  asset={project.image}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+      {/* Matte-Black Faceted Header */}
+      <section className="logo-facets text-white pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#262626]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#D1D1D1] hover:text-white transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 text-[#E10600]" />
+              Projects / {project.sector}
+            </Link>
+            <span className="text-xs text-[#8E8E8E]">
+              {project.location} · {project.year}
+            </span>
           </div>
+
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.02em] leading-[1.1] text-white max-w-4xl">
+            {project.title}
+          </h1>
+
+          <p className="text-base sm:text-lg text-[#D1D1D1] leading-relaxed max-w-3xl">
+            {project.summary}
+          </p>
         </div>
       </section>
 
-      {/* Case Study Content */}
-      <section className="bg-[#F8F7F4] py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Narrative */}
-          <div className="lg:col-span-8 space-y-8">
-            <div className="rounded-sm border border-[#E2DFD7] bg-white p-7 sm:p-8 space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#D91E1E]">
-                01 // Subsurface Challenge
-              </span>
-              <h2 className="font-display text-2xl font-bold text-[#111418]">
+      {/* Hero Site Photograph & Key Findings Data Bar */}
+      <section className="bg-white pt-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <figure>
+            <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-[#F3F3F3] border border-[#E0E0E0]">
+              <MediaImage
+                asset={project.image}
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2.5 text-xs text-[#666666]">
+              {project.image.alt}
+            </figcaption>
+          </figure>
+
+          <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[#E0E0E0] divide-y sm:divide-y-0 lg:divide-x divide-[#E0E0E0]">
+            {project.keyFindings.map((finding, idx) => (
+              <div
+                key={finding.parameter}
+                className={`py-5 ${idx > 0 ? "lg:pl-6" : ""} ${
+                  idx < project.keyFindings.length - 1 ? "lg:pr-6" : ""
+                }`}
+              >
+                <dt className="text-xs text-[#666666]">{finding.parameter}</dt>
+                <dd className="mt-1 font-display text-lg font-semibold text-[#0A0A0A]">
+                  {finding.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Case Study Narrative & Project Facts Ledger */}
+      <section className="bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-8 space-y-10">
+            <div className="space-y-3">
+              <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
+                Subsurface Challenge
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
                 Geological &amp; Site Constraints
               </h2>
-              <p className="text-sm sm:text-base text-[#2C3440] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#383838] leading-relaxed">
                 {project.challenge}
               </p>
             </div>
 
-            <div className="rounded-sm border border-[#E2DFD7] bg-white p-7 sm:p-8 space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#D91E1E]">
-                02 // Field &amp; Laboratory Execution
-              </span>
-              <h2 className="font-display text-2xl font-bold text-[#111418]">
+            <div className="border-t border-[#E0E0E0] pt-8 space-y-3">
+              <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
+                Field &amp; Laboratory Execution
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
                 Investigation Methodology
               </h2>
-              <p className="text-sm sm:text-base text-[#2C3440] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#383838] leading-relaxed">
                 {project.methodology}
               </p>
             </div>
 
-            <div className="rounded-sm border border-[#E2DFD7] bg-white p-7 sm:p-8 space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#D91E1E]">
-                03 // Engineering Impact
-              </span>
-              <h2 className="font-display text-2xl font-bold text-[#111418]">
+            <div className="border-t border-[#E0E0E0] pt-8 space-y-3">
+              <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
+                Engineering Impact
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
                 Foundation &amp; Design Outcome
               </h2>
-              <p className="text-sm sm:text-base text-[#2C3440] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#383838] leading-relaxed">
                 {project.outcome}
               </p>
             </div>
-
-            {/* Key Findings Table */}
-            <div className="rounded-sm border border-[#E2DFD7] bg-white p-7 sm:p-8">
-              <h2 className="font-display text-xl font-bold text-[#111418] mb-5">
-                Key Geotechnical Findings
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {project.keyFindings.map((finding) => (
-                  <div
-                    key={finding.parameter}
-                    className="rounded-sm border border-[#F0EEE9] bg-[#F8F7F4] p-4"
-                  >
-                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[#5A6472]">
-                      {finding.parameter}
-                    </span>
-                    <span className="mt-1 block font-display text-base font-bold text-[#111418]">
-                      {finding.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
-          {/* Technical Specs Sidebar */}
-          <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-sm bg-[#0B0D10] text-white p-7 border border-white/10 space-y-5">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#D91E1E]">
-                <Layers className="h-4 w-4" />
-                <span>Technical Summary</span>
-              </div>
+          <aside className="lg:col-span-4 space-y-8">
+            <div className="bg-[#F3F3F3] border border-[#E0E0E0] p-7 space-y-6">
+              <h3 className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
+                Project Facts
+              </h3>
 
               <dl className="space-y-4 text-sm">
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-stone-400">
-                    Client / Authority
-                  </dt>
-                  <dd className="mt-1 font-semibold text-white">
+                <div className="border-b border-[#C8C8C8] pb-3.5">
+                  <dt className="text-xs text-[#666666]">Client / Authority</dt>
+                  <dd className="mt-1 font-semibold text-[#0A0A0A]">
                     {project.client}
                   </dd>
                 </div>
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-stone-400">
-                    Boreholes &amp; Max Depth
-                  </dt>
-                  <dd className="mt-1 font-semibold text-white">
-                    {project.boreholes} Boreholes • -{project.maxDepthMeters}m Max Depth
+                <div className="border-b border-[#C8C8C8] pb-3.5">
+                  <dt className="text-xs text-[#666666]">Location</dt>
+                  <dd className="mt-1 font-semibold text-[#0A0A0A]">
+                    {project.location}
                   </dd>
                 </div>
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-stone-400">
+                <div className="border-b border-[#C8C8C8] pb-3.5">
+                  <dt className="text-xs text-[#666666]">Drilling Scope</dt>
+                  <dd className="mt-1 font-mono text-xs font-medium text-[#0A0A0A]">
+                    {project.boreholes} Boreholes · {project.maxDepthMeters} m
+                    Max Depth
+                  </dd>
+                </div>
+                <div className="pb-1">
+                  <dt className="text-xs text-[#666666]">
                     Applicable Standards
                   </dt>
-                  <dd className="mt-2 flex flex-wrap gap-1.5">
-                    {project.standards.map((std) => (
-                      <span
-                        key={std}
-                        className="rounded-sm bg-[#1B2028] border border-white/15 px-2 py-0.5 font-mono text-[11px] text-stone-200"
-                      >
-                        {std}
-                      </span>
-                    ))}
+                  <dd className="mt-1.5 font-mono text-xs text-[#0A0A0A]">
+                    {project.standards.join(" · ")}
                   </dd>
                 </div>
               </dl>
 
               <Link
                 href="/contact"
-                className="flex items-center justify-center gap-2 w-full rounded-sm bg-[#D91E1E] hover:bg-[#B81818] px-5 py-3 text-sm font-semibold text-white transition-colors"
+                className="flex items-center justify-center gap-2 w-full bg-[#E10600] hover:bg-[#B80400] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
               >
                 Plan a Similar Investigation
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
-            {/* Related Case Studies */}
-            <div className="rounded-sm border border-[#E2DFD7] bg-white p-6 space-y-4">
-              <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[#5A6472]">
+            <div className="space-y-4">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#666666]">
                 More Case Studies
               </h3>
-              <div className="space-y-3">
+              <div className="border-t border-[#E0E0E0]">
                 {related.map((item) => (
                   <Link
                     key={item.id}
                     href={`/projects/${item.slug}`}
-                    className="group block rounded-sm border border-[#F0EEE9] bg-[#F8F7F4] p-4 hover:border-[#0B0D10] transition-colors"
+                    className="group block py-4 border-b border-[#E0E0E0] space-y-1.5"
                   >
-                    <div className="flex items-center justify-between text-[10px] font-mono uppercase text-[#D91E1E]">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#CC0000]">
                       <span>{item.sector}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#666666] group-hover:text-[#CC0000]" />
                     </div>
-                    <p className="mt-1 font-display text-sm font-bold text-[#111418] group-hover:text-[#D91E1E] transition-colors">
+                    <p className="font-sans text-sm font-semibold text-[#0A0A0A] group-hover:text-[#CC0000] transition-colors leading-snug">
                       {item.title}
                     </p>
-                    <p className="mt-1 text-xs text-[#5A6472] inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-3 w-3 text-[#D91E1E]" />
-                      {item.boreholes} BH • -{item.maxDepthMeters}m
+                    <p className="font-mono text-[11px] text-[#666666]">
+                      {item.boreholes} BH · {item.maxDepthMeters}m
                     </p>
                   </Link>
                 ))}

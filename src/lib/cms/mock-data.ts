@@ -11,7 +11,7 @@ import type {
 export const SITE_SETTINGS: SiteSettings = {
   companyName: "Nirbhaya Geotech Engineering Company Pvt. Ltd.",
   shortName: "Nirbhaya Geotech",
-  tagline: "Subsurface Precision for Resilient Infrastructure",
+  tagline: "Geotechnical Investigation & Foundation Engineering",
   description:
     "Specialized geotechnical investigation, rotary & diamond core drilling, IS/ASTM soil & rock laboratory testing, slope stability engineering, and deep foundation analysis across Nepal and South Asia.",
   registrationNote:
@@ -810,7 +810,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
-    code: "RECON // DESK STUDY",
+    code: "Stage 01",
     title: "Geological Reconnaissance & Borehole Layout",
     summary:
       "Review structural loads, regional geological maps, and site access to specify borehole coordinates, target depths, and geophysical lines.",
@@ -818,7 +818,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     step: "02",
-    code: "IN-SITU // DRILLING & SPT",
+    code: "Stage 02",
     title: "Rotary Drilling, SPT & Undisturbed Sampling",
     summary:
       "Execute borehole drilling, calibrated SPT N-value logging, NX/HQ rock coring, groundwater stabilization checks, and sealed UDS recovery.",
@@ -826,7 +826,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     step: "03",
-    code: "LAB // IS & ASTM TESTING",
+    code: "Stage 03",
     title: "Central Soil & Rock Mechanics Verification",
     summary:
       "Perform index, triaxial shear, oedometer consolidation, CBR, and rock UCS testing in our calibrated Lalitpur laboratory.",
@@ -834,7 +834,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     step: "04",
-    code: "DESIGN // SIGNED REPORT",
+    code: "Stage 04",
     title: "Engineering Analysis & Foundation Report",
     summary:
       "Synthesize bearing capacity, pile skin/end-bearing curves, liquefaction checks, and shoring/slope design recommendations signed by NEC engineers.",

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { InquiryForm } from "@/components/contact/InquiryForm";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getServices, getSiteSettings } from "@/lib/cms/repository";
 
 export const metadata: Metadata = {
@@ -19,74 +17,93 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="bg-[#0B0D10] text-white py-14 lg:py-18 border-b border-white/10 bg-engineering-grid-dark">
+      <section className="logo-facets text-white pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#262626]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Proposal & Rig Dispatch Desk"
-            title="Initiate Your Site Investigation"
-            description="Submit your project coordinates, borehole counts, or laboratory testing scope for an itemized engineering quotation within 24 hours."
-            theme="dark"
-          />
+          <p className="mb-3.5 border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E10600]">
+            Proposal &amp; Rig Dispatch
+          </p>
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.025em] leading-[1.1] text-white max-w-3xl">
+            Request a Proposal
+          </h1>
+          <p className="mt-4 text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed max-w-2xl">
+            Submit your project coordinates, borehole counts, or laboratory
+            testing scope for an itemized engineering quotation within 24 hours.
+          </p>
         </div>
       </section>
 
-      <section className="bg-[#F8F7F4] py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Engineering Contact Panel */}
+      <section className="bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Engineering Contact Directory */}
           <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-sm bg-[#0B0D10] text-white p-7 border border-white/10 space-y-6">
+            <div className="bg-[#F3F3F3] border border-[#E0E0E0] p-7 sm:p-8 space-y-6">
               <div>
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#D91E1E]">
-                  Direct Engineering Desk
-                </span>
-                <h2 className="mt-2 font-display text-xl font-bold text-white">
-                  {settings.shortName} Headquarters &amp; Central Lab
+                <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
+                  Engineering Desk
+                </p>
+                <h2 className="mt-3 font-sans text-xl font-semibold text-[#0A0A0A]">
+                  {settings.shortName} Office &amp; Central Lab
                 </h2>
               </div>
 
-              <ul className="space-y-4 text-sm text-stone-300">
-                <li className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 text-[#D91E1E] shrink-0 mt-1" />
-                  <div>
-                    <p className="font-semibold text-white">Head Office &amp; Lab</p>
-                    <p className="text-stone-400">
-                      {settings.address.line1}, {settings.address.city},{" "}
-                      {settings.address.country}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone className="h-4 w-4 text-[#D91E1E] shrink-0 mt-1" />
-                  <div>
-                    <p className="font-semibold text-white">Telephone &amp; Rig Dispatch</p>
-                    <p className="text-stone-400">{settings.contact.phonePrimary}</p>
-                    <p className="text-stone-400">{settings.contact.phoneSecondary}</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Mail className="h-4 w-4 text-[#D91E1E] shrink-0 mt-1" />
-                  <div>
-                    <p className="font-semibold text-white">Tender &amp; BOQ Email</p>
-                    <p className="text-stone-400 break-all">
-                      {settings.contact.email}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="h-4 w-4 text-[#D91E1E] shrink-0 mt-1" />
-                  <div>
-                    <p className="font-semibold text-white">Operating Hours</p>
-                    <p className="text-stone-400">{settings.contact.officeHours}</p>
-                  </div>
-                </li>
-              </ul>
+              <dl className="space-y-5 text-sm">
+                <div className="border-t border-[#C8C8C8] pt-4">
+                  <dt className="text-xs text-[#666666]">
+                    Head Office &amp; Lab
+                  </dt>
+                  <dd className="mt-1 text-[#0A0A0A]">
+                    {settings.address.line1}
+                    <br />
+                    {settings.address.city}, {settings.address.country}
+                  </dd>
+                </div>
 
-              <div className="pt-5 border-t border-white/10 flex items-start gap-2.5 text-xs text-stone-400">
-                <ShieldCheck className="h-4 w-4 text-[#D91E1E] shrink-0 mt-0.5" />
-                <span>
-                  Sample drop-offs for Soil &amp; Rock Laboratory testing are accepted Sunday through Friday without prior appointment.
-                </span>
-              </div>
+                <div className="border-t border-[#C8C8C8] pt-4">
+                  <dt className="text-xs text-[#666666]">
+                    Telephone &amp; Rig Dispatch
+                  </dt>
+                  <dd className="mt-1 flex flex-col space-y-1 text-[#0A0A0A]">
+                    <a
+                      href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
+                      className="hover:text-[#CC0000] transition-colors"
+                    >
+                      {settings.contact.phonePrimary}
+                    </a>
+                    <a
+                      href={`tel:${settings.contact.phoneSecondary.replace(/[^+\d]/g, "")}`}
+                      className="hover:text-[#CC0000] transition-colors"
+                    >
+                      {settings.contact.phoneSecondary}
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="border-t border-[#C8C8C8] pt-4">
+                  <dt className="text-xs text-[#666666]">
+                    Tender &amp; BOQ Email
+                  </dt>
+                  <dd className="mt-1 text-[#0A0A0A]">
+                    <a
+                      href={`mailto:${settings.contact.email}`}
+                      className="hover:text-[#CC0000] transition-colors break-all"
+                    >
+                      {settings.contact.email}
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="border-t border-[#C8C8C8] pt-4">
+                  <dt className="text-xs text-[#666666]">Operating Hours</dt>
+                  <dd className="mt-1 text-[#0A0A0A]">
+                    {settings.contact.officeHours}
+                  </dd>
+                </div>
+              </dl>
+
+              <p className="pt-4 border-t border-[#C8C8C8] text-xs text-[#383838] leading-relaxed">
+                Sample drop-offs for Soil &amp; Rock Laboratory testing are
+                accepted Sunday through Friday without prior appointment.
+              </p>
             </div>
           </aside>
 
@@ -94,7 +111,7 @@ export default async function ContactPage() {
           <div className="lg:col-span-8">
             <Suspense
               fallback={
-                <div className="rounded-sm border border-[#E2DFD7] bg-white p-10 text-sm font-mono text-[#5A6472]">
+                <div className="border border-[#E0E0E0] bg-white p-10 text-sm text-[#666666]">
                   Loading proposal form...
                 </div>
               }
