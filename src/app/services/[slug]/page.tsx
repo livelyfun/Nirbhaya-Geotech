@@ -50,7 +50,7 @@ export default async function ServiceDetailPage({
       {/* Matte-Black Faceted Header */}
       <section className="logo-facets text-white pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#262626]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 hero-subtext-shadow">
             <Link
               href="/services"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#D1D1D1] hover:text-white transition-colors"
@@ -63,11 +63,11 @@ export default async function ServiceDetailPage({
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.02em] leading-[1.1] text-white max-w-4xl">
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.02em] leading-[1.1] text-white max-w-4xl hero-text-shadow">
             {service.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#D1D1D1] leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-[#D1D1D1] leading-relaxed max-w-3xl hero-subtext-shadow">
             {service.description}
           </p>
         </div>

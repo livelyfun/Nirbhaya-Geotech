@@ -43,3 +43,11 @@ body {
     linear-gradient(235deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0.022) 28%, transparent 28.1%),
     linear-gradient(155deg, transparent 62%, rgba(0, 0, 0, 0.55) 62.1%, rgba(255, 255, 255, 0.018) 100%);
 }
+
+.hero-text-shadow {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.hero-subtext-shadow {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
+}

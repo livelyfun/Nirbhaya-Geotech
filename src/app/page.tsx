@@ -50,15 +50,15 @@ export default async function HomePage() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 py-16 lg:py-20">
           <div className="max-w-2xl space-y-6">
-            <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E5E5E5]">
+            <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E5E5E5] hero-subtext-shadow">
               Lalitpur, Nepal · NEC Registered Practice
             </p>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[0.025em] leading-[1.1] text-white">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[0.025em] leading-[1.1] text-white hero-text-shadow">
               Geotechnical &amp; Foundation Engineering Across Nepal
             </h1>
 
-            <p className="text-base sm:text-lg text-[#E5E5E5] leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#E5E5E5] leading-relaxed max-w-xl hero-subtext-shadow">
               {settings.companyName} delivers rotary borehole and diamond core
               drilling, IS/ASTM soil and rock laboratory testing, slope
               stabilization, and deep foundation engineering.

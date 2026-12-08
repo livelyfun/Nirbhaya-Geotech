@@ -25,13 +25,13 @@ export default async function LaboratoryPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <p className="mb-3.5 border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E10600]">
+              <p className="mb-3.5 border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E10600] hero-subtext-shadow">
                 Central Laboratory &amp; Fleet
               </p>
-              <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.025em] leading-[1.1] text-white">
+              <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.025em] leading-[1.1] text-white hero-text-shadow">
                 Soil &amp; Rock Laboratory
               </h1>
-              <p className="mt-4 text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed">
+              <p className="mt-4 text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed hero-subtext-shadow">
                 Our Lalitpur testing facility executes full index, triaxial
                 shear, oedometer consolidation, CBR, and rock core UCS testing
                 alongside seven wholly owned hydraulic drilling rigs.

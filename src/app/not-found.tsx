@@ -5,13 +5,13 @@ export default function NotFound() {
   return (
     <section className="logo-facets text-white py-28 lg:py-36">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 space-y-6">
-        <p className="border-l-2 border-[#E10600] pl-3 font-mono text-xs uppercase tracking-[0.16em] text-[#E10600]">
+        <p className="border-l-2 border-[#E10600] pl-3 font-mono text-xs uppercase tracking-[0.16em] text-[#E10600] hero-subtext-shadow">
           404
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[0.025em] text-white">
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[0.025em] text-white hero-text-shadow">
           Page Not Found
         </h1>
-        <p className="text-base text-[#D1D1D1] max-w-lg leading-relaxed">
+        <p className="text-base text-[#D1D1D1] max-w-lg leading-relaxed hero-subtext-shadow">
           The geotechnical report, service discipline, or project page you
           requested could not be located.
         </p>
