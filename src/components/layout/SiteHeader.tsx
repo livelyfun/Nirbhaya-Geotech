@@ -49,34 +49,26 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Main">
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "text-white border-b-2 border-[#E10600]"
-                    : "text-[#D1D1D1] hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Desktop CTA & Mobile Menu Toggle */}
-        <div className="flex items-center gap-3">
-          <Link
-            href="/contact"
-            className="hidden sm:inline-flex items-center justify-center bg-[#E10600] hover:bg-[#B80400] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
-          >
-            Request Proposal
-          </Link>
+        {/* Right-Aligned Desktop Nav & Mobile Menu Toggle */}
+        <div className="flex items-center gap-7 ml-auto">
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Main">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative py-2 text-sm font-medium transition-colors ${
+                    active
+                      ? "text-white border-b-2 border-[#E10600]"
+                      : "text-[#D1D1D1] hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
           <button
             type="button"
@@ -126,15 +118,6 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <div className="pt-4 pb-2">
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center w-full bg-[#E10600] hover:bg-[#B80400] px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
-              >
-                Request Proposal
-              </Link>
-            </div>
           </nav>
         </div>
       ) : null}

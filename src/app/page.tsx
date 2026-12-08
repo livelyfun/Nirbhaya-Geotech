@@ -23,84 +23,83 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. MATTE-BLACK FACETED HERO (Derived Directly from Logo Canvas) */}
-      <section className="logo-facets text-white border-b border-[#262626]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-14 pb-12 lg:pt-20 lg:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D1D1D1]">
-                Lalitpur, Nepal · NEC Registered Practice
-              </p>
+      {/* 1. FULL-BLEED VIDEO HERO WITH LOGO-STYLED EDITORIAL TYPOGRAPHY */}
+      <section className="relative w-full min-h-[540px] sm:min-h-[600px] lg:h-[calc(100vh-5.125rem)] lg:max-h-[840px] overflow-hidden bg-[#0A0A0A] border-b border-[#262626] flex items-center">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/hero-geotech.png"
+          aria-label="Nirbhaya Geotech field investigation and engineering operations"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        >
+          <source src="/videos/hero-geotech.mp4" type="video/mp4" />
+        </video>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-[0.025em] leading-[1.12] text-white">
-                Geotechnical &amp; Foundation Engineering Across Nepal
-              </h1>
+        {/* Directional legibility scrim for daylight footage */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/85 via-[#0A0A0A]/50 to-[#0A0A0A]/15"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/70 via-transparent to-[#0A0A0A]/25"
+          aria-hidden="true"
+        />
 
-              <p className="text-base sm:text-lg text-[#D1D1D1] leading-relaxed max-w-xl">
-                {settings.companyName} delivers rotary borehole and diamond core
-                drilling, IS/ASTM laboratory testing, slope stabilization, and
-                deep foundation analysis across Himalayan and alluvial
-                corridors.
-              </p>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 py-16 lg:py-20">
+          <div className="max-w-2xl space-y-6">
+            <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E5E5E5]">
+              Lalitpur, Nepal · NEC Registered Practice
+            </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#E10600] hover:bg-[#B80400] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
-                >
-                  Request Site Investigation
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
-                >
-                  Explore Case Studies
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[0.025em] leading-[1.1] text-white">
+              Geotechnical &amp; Foundation Engineering Across Nepal
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#E5E5E5] leading-relaxed max-w-xl">
+              {settings.companyName} delivers rotary borehole and diamond core
+              drilling, IS/ASTM soil and rock laboratory testing, slope
+              stabilization, and deep foundation engineering.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#E10600] hover:bg-[#B80400] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
+              >
+                Request Site Investigation
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/projects"
+                className="inline-flex items-center justify-center gap-2 border border-white/40 bg-[#0A0A0A]/35 backdrop-blur-xs hover:bg-white hover:text-[#0A0A0A] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
+              >
+                Explore Case Studies
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-
-            <figure className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#121212] border border-[#262626] border-t-2 border-t-[#E10600]">
-                <Image
-                  src="/images/hero-geotech.png"
-                  alt="Rotary core drilling rig and geotechnical engineers inspecting rock cores at dusk"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8E8E8E]">
-                <span>
-                  Rotary core logging &amp; river-pier subsurface exploration
-                </span>
-                <span className="font-mono text-[11px] text-[#D1D1D1]">
-                  IS 1892 · ASTM D1586 · NBC 105
-                </span>
-              </figcaption>
-            </figure>
           </div>
         </div>
+      </section>
 
-        {/* Key Figures Bar */}
-        <div className="border-t border-[#262626]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#262626]">
-            {settings.heroStats.map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={`py-7 sm:py-8 ${
-                  idx % 2 === 1 ? "pl-6 lg:pl-8" : "pr-6"
-                } ${idx > 0 ? "lg:px-8" : "lg:pr-8"}`}
-              >
-                <p className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-[0.02em] tabular-nums">
-                  {stat.value}
-                </p>
-                <p className="mt-1.5 text-xs text-[#8E8E8E]">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+      {/* Key Figures Strip */}
+      <section className="bg-[#0A0A0A] text-white border-b border-[#262626]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#262626]">
+          {settings.heroStats.map((stat, idx) => (
+            <div
+              key={stat.label}
+              className={`py-7 sm:py-8 ${
+                idx % 2 === 1 ? "pl-6 lg:pl-8" : "pr-6"
+              } ${idx > 0 ? "lg:px-8" : "lg:pr-8"}`}
+            >
+              <p className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-[0.02em] tabular-nums">
+                {stat.value}
+              </p>
+              <p className="mt-1.5 text-xs text-[#8E8E8E]">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
