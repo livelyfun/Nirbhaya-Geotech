@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   description:
     "Geotechnical & soil investigation, rotary borehole & diamond core drilling, IS/ASTM soil and rock laboratory testing, slope stabilization, and deep foundation engineering.",
   icons: {
-    icon: "/brand/logo-transparent.png",
-    apple: "/brand/logo-transparent.png",
+    icon: "/brand/logo-mark.png",
+    apple: "/brand/logo-mark.png",
   },
 };
 

@@ -17,14 +17,21 @@ export async function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-4">
-              <Image
-                src="/brand/logo-transparent.png"
-                alt="Nirbhaya Geotech Engineering Logo"
-                width={68}
-                height={54}
-                className="h-14 w-auto object-contain"
-              />
+            <Link href="/" className="inline-flex items-center gap-4 group">
+              <span className="relative flex items-center justify-center px-1 shrink-0">
+                <span
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08)_0%,rgba(225,6,0,0.05)_48%,transparent_75%)]"
+                  aria-hidden="true"
+                />
+                <Image
+                  src="/brand/logo-mark.png"
+                  alt="Nirbhaya Geotech Engineering Logo"
+                  width={512}
+                  height={432}
+                  unoptimized
+                  className="relative h-14 w-auto object-contain [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.45))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_0_12px_rgba(225,6,0,0.22))]"
+                />
+              </span>
               <div className="leading-none">
                 <p className="font-display text-base sm:text-lg font-semibold text-white tracking-[0.06em]">
                   NIRBHAYA GEOTECH

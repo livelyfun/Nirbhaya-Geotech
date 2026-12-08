@@ -31,14 +31,21 @@ export function SiteHeader() {
           className="flex items-center gap-3.5 shrink-0 group"
           onClick={() => setMobileOpen(false)}
         >
-          <Image
-            src="/brand/logo-transparent.png"
-            alt="Nirbhaya Geotech Engineering Logo"
-            width={60}
-            height={48}
-            className="h-12 w-auto object-contain shrink-0"
-            priority
-          />
+          <span className="relative flex items-center justify-center px-1 shrink-0">
+            <span
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.09)_0%,rgba(225,6,0,0.06)_48%,transparent_75%)]"
+              aria-hidden="true"
+            />
+            <Image
+              src="/brand/logo-mark.png"
+              alt="Nirbhaya Geotech Engineering Logo"
+              width={512}
+              height={432}
+              unoptimized
+              className="relative h-13 sm:h-14 w-auto object-contain [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.45))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_0_12px_rgba(225,6,0,0.22))] transition-[filter] duration-200 group-hover:[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.65))_drop-shadow(0_2px_8px_rgba(0,0,0,0.95))_drop-shadow(0_0_16px_rgba(225,6,0,0.38))]"
+              priority
+            />
+          </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-base sm:text-lg font-semibold tracking-[0.06em] text-white group-hover:text-[#E10600] transition-colors hero-subtext-shadow">
               NIRBHAYA GEOTECH
