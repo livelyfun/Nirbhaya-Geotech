@@ -1,14 +1,15 @@
 export type ProjectSector =
-  | "Bridge & Highway"
-  | "Hydropower"
-  | "High-Rise & Commercial"
-  | "Slope & Landslide";
+  | "Residential"
+  | "Commercial"
+  | "Hospitality"
+  | "Institutional"
+  | "Infrastructure";
 
 export type LabTestCategory =
   | "Soil Mechanics"
-  | "Rock Mechanics"
   | "Field Investigation"
-  | "Geophysical";
+  | "Concrete & Steel"
+  | "Surveying";
 
 export interface MediaAsset {
   /** Local fallback path in /public during Phase 1 or full URL in Phase 2 */
@@ -32,8 +33,8 @@ export interface SiteSettings {
     country: string;
   };
   contact: {
-    phonePrimary: string;
-    phoneSecondary: string;
+    phonePrimary?: string;
+    phoneSecondary?: string;
     email: string;
     officeHours: string;
   };
@@ -58,12 +59,15 @@ export interface Service {
   summary: string;
   description: string;
   iconName:
-    | "drill"
-    | "mountain"
-    | "flask"
-    | "layers"
-    | "building"
-    | "waves";
+    | "soil"
+    | "structure"
+    | "planning"
+    | "construction"
+    | "architecture"
+    | "interior"
+    | "estimate"
+    | "valuation"
+    | "survey";
   featured: boolean;
   standards: string[];
   fieldMethods: string[];
@@ -82,8 +86,8 @@ export interface Project {
   sector: ProjectSector;
   year: string;
   featured: boolean;
-  boreholes: number;
-  maxDepthMeters: number;
+  scope: string;
+  services: string[];
   summary: string;
   challenge: string;
   methodology: string;
@@ -141,10 +145,9 @@ export interface InquiryPayload {
   email: string;
   phone: string;
   serviceSlug: string;
-  sector: ProjectSector | "Other Infrastructure";
+  sector: ProjectSector | "Other";
   siteLocation: string;
-  estimatedBoreholes: string;
-  targetDepth: string;
+  projectScale: string;
   timeline: string;
   scopeNotes: string;
 }
