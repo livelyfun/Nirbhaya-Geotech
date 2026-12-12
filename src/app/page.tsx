@@ -23,45 +23,42 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. FULL-BLEED VIDEO HERO WITH LOGO-STYLED EDITORIAL TYPOGRAPHY */}
-      <section className="relative w-full min-h-[540px] sm:min-h-[600px] lg:h-[calc(100vh-5.125rem)] lg:max-h-[840px] overflow-hidden bg-[#0A0A0A] border-b border-[#262626] flex items-center">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/images/hero-geotech.png"
-          aria-label="Nirbhaya Geotech field investigation and engineering operations"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        >
-          <source src="/videos/hero-geotech.mp4" type="video/mp4" />
-        </video>
+      {/* 1. HERO — REAL PROJECT IMAGERY WITH EDITORIAL TYPOGRAPHY */}
+      <section className="relative w-full min-h-[560px] sm:min-h-[620px] lg:h-[calc(100vh-5.125rem)] lg:max-h-[860px] overflow-hidden bg-[#0A0A0A] border-b border-[#262626] flex items-center">
+        <Image
+          src="/images/hero-birtamode-duplex.jpg"
+          alt="Modern duplex residence designed by Nirbhaya Geotech in Birtamode, Jhapa"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
 
-        {/* Directional legibility scrim for daylight footage */}
+        {/* Directional legibility scrim for the project render */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/85 via-[#0A0A0A]/50 to-[#0A0A0A]/15"
+          className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/90 via-[#0A0A0A]/55 to-[#0A0A0A]/10"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/70 via-transparent to-[#0A0A0A]/25"
+          className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 via-transparent to-[#0A0A0A]/20"
           aria-hidden="true"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 py-16 lg:py-20">
           <div className="max-w-2xl space-y-6">
             <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E5E5E5] hero-subtext-shadow">
-              Lalitpur, Nepal · NEC Registered Practice
+              Birtamode-4, Jhapa · Established 2020
             </p>
 
             <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[0.025em] leading-[1.1] text-white hero-text-shadow">
-              Geotechnical &amp; Foundation Engineering Across Nepal
+              From the ground up, engineered under one roof.
             </h1>
 
             <p className="text-base sm:text-lg text-[#E5E5E5] leading-relaxed max-w-xl hero-subtext-shadow">
-              {settings.companyName} delivers rotary borehole and diamond core
-              drilling, IS/ASTM soil and rock laboratory testing, slope
-              stabilization, and deep foundation engineering.
+              {settings.companyName} brings soil testing, structural analysis,
+              architecture, 3D visualization, planning, valuation and surveying
+              together in one Birtamode practice — so your project moves from
+              survey to structure without handover gaps.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -69,14 +66,14 @@ export default async function HomePage() {
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2.5 bg-[#E10600] hover:bg-[#B80400] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
               >
-                Request Site Investigation
+                Start Your Project
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/projects"
                 className="inline-flex items-center justify-center gap-2 border border-white/40 bg-[#0A0A0A]/35 backdrop-blur-xs hover:bg-white hover:text-[#0A0A0A] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
               >
-                Explore Case Studies
+                Explore Our Work
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -103,14 +100,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. PRACTICE AREAS — CRISP ARCHITECTURAL WHITE */}
+      {/* 2. SERVICES — NINE INTEGRATED PRACTICE AREAS */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
           <div className="lg:col-span-4 lg:sticky lg:top-28 self-start space-y-6">
             <SectionHeading
               eyebrow="Practice Areas"
-              title="Six Engineering Disciplines"
-              description="From high-altitude diamond core rigs to calibrated triaxial shear testing, every investigation adheres to IS, ASTM, and Nepal Building Code standards."
+              title="Nine Integrated Services"
+              description="One practice for the whole project: soil and materials testing, structural design, architecture, 3D visualization, planning, costing, valuation, surveying and construction support."
             />
 
             <div>
@@ -118,7 +115,7 @@ export default async function HomePage() {
                 href="/services"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A0A0A] underline underline-offset-4 decoration-[#C8C8C8] hover:decoration-[#E10600] hover:text-[#CC0000] transition-colors"
               >
-                View All Disciplines
+                View All Services
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -126,15 +123,16 @@ export default async function HomePage() {
             <figure className="hidden lg:block pt-2">
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F3F3] border border-[#E0E0E0]">
                 <Image
-                  src="/images/service-drilling.png"
-                  alt="Hydraulic rotary drilling rig performing Standard Penetration Testing on site"
+                  src="/images/projects/contemporary-villa.jpg"
+                  alt="Contemporary villa with timber screens and planted balconies"
                   fill
                   sizes="33vw"
                   className="object-cover"
                 />
               </div>
               <figcaption className="mt-2.5 text-xs text-[#666666]">
-                Hydraulic rotary drilling &amp; calibrated SPT logging
+                Architecture, structure and 3D visualization coordinated as one
+                design.
               </figcaption>
             </figure>
           </div>
@@ -171,20 +169,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. SELECTED CASE STUDIES — LIGHT CONCRETE BAND */}
+      {/* 3. SELECTED PROJECTS — LIGHT CONCRETE BAND */}
       <section className="bg-[#F3F3F3] py-20 lg:py-28 border-y border-[#E0E0E0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
             <SectionHeading
-              eyebrow="Infrastructure Portfolio"
-              title="Selected Case Studies"
-              description="Representative bridge, commercial high-rise, and hydropower mandates delivered across Himalayan and alluvial formations."
+              eyebrow="Selected Work"
+              title="Projects We Have Designed"
+              description="Residential, commercial and hospitality projects across Jhapa — documented from the first site visit through architectural design, structure and 3D visualization."
             />
             <Link
               href="/projects"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A0A0A] underline underline-offset-4 decoration-[#C8C8C8] hover:decoration-[#E10600] hover:text-[#CC0000] transition-colors shrink-0"
             >
-              All Case Studies
+              All Projects
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -225,23 +223,21 @@ export default async function HomePage() {
                   {leadProject.summary}
                 </p>
 
-                <dl className="grid grid-cols-3 border-y border-[#C8C8C8] py-3.5 gap-3">
-                  <div>
-                    <dt className="text-[11px] text-[#666666]">Boreholes</dt>
-                    <dd className="mt-0.5 font-mono text-sm font-medium text-[#0A0A0A] tabular-nums">
-                      {leadProject.boreholes} Nos.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] text-[#666666]">Max Depth</dt>
-                    <dd className="mt-0.5 font-mono text-sm font-medium text-[#0A0A0A] tabular-nums">
-                      {leadProject.maxDepthMeters} m
-                    </dd>
-                  </div>
+                <p className="font-mono text-[11px] text-[#666666]">
+                  {leadProject.scope}
+                </p>
+
+                <dl className="grid grid-cols-2 border-y border-[#C8C8C8] py-3.5 gap-3">
                   <div>
                     <dt className="text-[11px] text-[#666666]">Client</dt>
-                    <dd className="mt-0.5 text-xs font-semibold text-[#0A0A0A] truncate">
+                    <dd className="mt-0.5 text-xs font-semibold text-[#0A0A0A]">
                       {leadProject.client}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-[#666666]">Sector</dt>
+                    <dd className="mt-0.5 text-xs font-semibold text-[#0A0A0A]">
+                      {leadProject.sector}
                     </dd>
                   </div>
                 </dl>
@@ -250,7 +246,7 @@ export default async function HomePage() {
                   href={`/projects/${leadProject.slug}`}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A0A0A] underline underline-offset-4 decoration-[#C8C8C8] hover:decoration-[#E10600] hover:text-[#CC0000] transition-colors"
                 >
-                  Read Technical Case Study
+                  Read Project Story
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -282,9 +278,7 @@ export default async function HomePage() {
                     {" · "}
                     {project.location}
                     {" · "}
-                    <span className="font-mono">
-                      {project.boreholes} BH / {project.maxDepthMeters}m
-                    </span>
+                    <span className="font-mono">{project.year}</span>
                   </p>
 
                   <h3 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.015em] text-[#0A0A0A] leading-snug">
@@ -301,7 +295,7 @@ export default async function HomePage() {
                   </p>
 
                   <p className="pt-2 text-xs text-[#666666]">
-                    Client: {project.client}
+                    Scope: {project.scope}
                   </p>
                 </div>
               </article>
@@ -310,13 +304,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. FIELD-TO-REPORT WORKFLOW — CRISP WHITE LINEAR TIMELINE */}
+      {/* 4. WORKFLOW — CRISP WHITE LINEAR TIMELINE */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
-            eyebrow="Methodology"
-            title="Field to Foundation Report"
-            description="Every borehole log, undisturbed Shelby sample, and stress-strain curve moves through a traceable chain of custody prior to NEC engineer sign-off."
+            eyebrow="How We Work"
+            title="From First Visit to Final Handover"
+            description="A single project team carries the work from site measurement and soil testing through design, approval, costing and construction support."
           />
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -351,53 +345,54 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. CENTRAL LABORATORY & FLEET — MATTE-BLACK FACETED CONTRAST BAND */}
+      {/* 5. SOIL TESTING & MATERIALS — MATTE-BLACK CONTRAST BAND */}
       <section className="logo-facets text-white py-20 lg:py-28 border-y border-[#262626]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <figure className="lg:col-span-6">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#121212] border border-[#262626] border-t-2 border-t-[#E10600]">
               <Image
                 src="/images/service-lab.png"
-                alt="Nirbhaya Geotech Soil and Rock Mechanics Laboratory"
+                alt="Soil testing laboratory with triaxial apparatus and prepared specimens"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
             <figcaption className="mt-3 text-xs text-[#8E8E8E]">
-              Central Soil &amp; Rock Mechanics Laboratory — Jwagal, Lalitpur
+              Soil testing and reporting — field sampling, laboratory testing
+              and foundation recommendations.
             </figcaption>
           </figure>
 
           <div className="lg:col-span-6 space-y-8">
             <SectionHeading
               theme="dark"
-              eyebrow="Laboratory & Fleet"
-              title="Central Soil & Rock Laboratory"
-              description="Our Lalitpur laboratory and seven wholly owned rotary rigs eliminate third-party scheduling bottlenecks—taking undisturbed Shelby tubes and HQ rock cores from borehole to verified Mohr-Coulomb parameters."
+              eyebrow="Soil Testing & Materials"
+              title="Soil Testing & Reporting"
+              description="Every structure starts below ground. We investigate the soil, test the materials and translate the results into safe bearing capacity, settlement estimates and foundation recommendations that your structural engineer can use."
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-[#262626]">
               {[
                 {
-                  title: "Triaxial & Oedometer Mechanics",
+                  title: "Field Sampling & SPT",
                   detail:
-                    "UU/CU pore-pressure triaxial shear and 6-bank pneumatic consolidation cells.",
+                    "Boreholes, standard penetration testing, undisturbed sampling and groundwater monitoring.",
                 },
                 {
-                  title: "2000 kN Rock Core UCS",
+                  title: "Index, Shear & Consolidation",
                   detail:
-                    "Closed-loop compression frame for NX/NQ/HQ rock cores and Brazilian tensile checks.",
+                    "Grain size, Atterberg limits, triaxial shear, direct shear and oedometer settlement testing.",
                 },
                 {
-                  title: "Crawler & Hill-Slope Rigs",
+                  title: "CBR, Proctor & Materials",
                   detail:
-                    "Three crawler rotary rigs (150 m) and four modular trail-access rigs (80 m).",
+                    "Compaction, soaked CBR, concrete cube and steel reinforcement testing for construction quality.",
                 },
                 {
-                  title: "Third-Party Sample Acceptance",
+                  title: "Foundation Recommendations",
                   detail:
-                    "Direct drop-off testing certificates for independent consultants and contractors.",
+                    "Safe bearing capacity, footing sizing, settlement checks and liquefaction screening for NBC 105.",
                 },
               ].map((spec, idx) => (
                 <div
@@ -421,28 +416,28 @@ export default async function HomePage() {
                 href="/laboratory"
                 className="inline-flex items-center gap-2 bg-[#E10600] hover:bg-[#B80400] text-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
               >
-                Explore Lab Catalog
+                View Testing Services
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/about"
                 className="text-sm font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#E10600] transition-colors"
               >
-                Engineering Leadership
+                About the Practice
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. GOVERNING STANDARDS & QUALITY ASSURANCE LEDGER */}
+      {/* 6. STANDARDS & QUALITY ASSURANCE LEDGER */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-4">
             <SectionHeading
               eyebrow="Standards & QA/QC"
-              title="Governing Standards"
-              description="Every field borelog, shear strength envelope, and foundation bearing report undergoes dual-engineer verification by NEC Class 'A' specialists before issue."
+              title="Codes We Design To"
+              description="Design, testing and reporting follow the applicable Nepal Building Code, Indian Standards and municipal requirements — with clear assumptions stated in every report."
             />
           </div>
 
@@ -474,12 +469,12 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-3">
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A] leading-tight">
-              Initiate a Site Investigation
+              Start with a Site Visit
             </h2>
             <p className="text-sm sm:text-base text-[#383838] leading-relaxed max-w-2xl">
-              Send your project coordinates, structural scope, or tender BOQ. Our
-              proposal desk returns drilling schedules and itemized test rates
-              within 24 hours.
+              Share your plot location, building type and the services you need.
+              We will review the site, confirm the scope and send a written
+              proposal with a realistic programme.
             </p>
           </div>
 
@@ -488,16 +483,13 @@ export default async function HomePage() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2.5 bg-[#E10600] hover:bg-[#B80400] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
             >
-              Request a Geotechnical Proposal
+              Request a Consultation
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#383838] lg:justify-end">
-              <a
-                href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
-                className="hover:text-[#0A0A0A] transition-colors"
-              >
-                {settings.contact.phonePrimary}
-              </a>
+              <span>
+                {settings.address.line1}, {settings.address.city}
+              </span>
               <a
                 href={`mailto:${settings.contact.email}`}
                 className="hover:text-[#0A0A0A] transition-colors"

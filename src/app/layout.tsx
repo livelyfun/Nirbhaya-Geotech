@@ -25,11 +25,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: {
     default:
-      "Nirbhaya Geotech Engineering Company Pvt. Ltd. | Geotechnical & Subsurface Specialists",
+      "Nirbhaya Geotech Engineering Company Pvt. Ltd. | Engineering, Architecture & Construction",
     template: "%s | Nirbhaya Geotech Engineering",
   },
   description:
-    "Geotechnical & soil investigation, rotary borehole & diamond core drilling, IS/ASTM soil and rock laboratory testing, slope stabilization, and deep foundation engineering.",
+    "Integrated engineering, architecture and construction consultancy in Birtamode-4, Jhapa. Soil testing, structural analysis, architectural planning, 3D visualization, planning with DPR, estimating, valuation, surveying and construction supervision.",
   icons: {
     icon: "/brand/logo-mark.png",
     apple: "/brand/logo-mark.png",

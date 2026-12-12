@@ -9,12 +9,13 @@ interface InquiryFormProps {
   services: Service[];
 }
 
-const SECTORS: Array<ProjectSector | "Other Infrastructure"> = [
-  "Bridge & Highway",
-  "Hydropower",
-  "High-Rise & Commercial",
-  "Slope & Landslide",
-  "Other Infrastructure",
+const SECTORS: Array<ProjectSector | "Other"> = [
+  "Residential",
+  "Commercial",
+  "Hospitality",
+  "Institutional",
+  "Infrastructure",
+  "Other",
 ];
 
 export function InquiryForm({ services }: InquiryFormProps) {
@@ -30,10 +31,9 @@ export function InquiryForm({ services }: InquiryFormProps) {
     email: "",
     phone: "",
     serviceSlug: validInitialService,
-    sector: "High-Rise & Commercial",
+    sector: "Residential",
     siteLocation: "",
-    estimatedBoreholes: "4 – 8 Boreholes",
-    targetDepth: "20m – 35m",
+    projectScale: "Residential House / Villa",
     timeline: "Within 2 Weeks",
     scopeNotes: "",
   });
@@ -85,13 +85,12 @@ export function InquiryForm({ services }: InquiryFormProps) {
             Thank you, {form.fullName}
           </h3>
           <p className="mt-2.5 text-sm text-[#383838] leading-relaxed">
-            Your geotechnical investigation brief for{" "}
+            Your project brief for{" "}
             <strong className="font-semibold text-[#0A0A0A]">
               {form.siteLocation}
             </strong>{" "}
-            has been prepared for our Senior Engineering Desk. Our proposal team
-            responds with mobilization availability and BOQ rates within 24
-            business hours.
+            has been prepared for our engineering desk. We respond with a
+            proposed scope, programme and fee within one business day.
           </p>
         </div>
 
@@ -103,17 +102,17 @@ export function InquiryForm({ services }: InquiryFormProps) {
             </dd>
           </div>
           <div>
-            <dt className="text-[#666666]">Infrastructure Sector</dt>
+            <dt className="text-[#666666]">Project Sector</dt>
             <dd className="mt-1 font-semibold text-[#0A0A0A]">{form.sector}</dd>
           </div>
           <div>
-            <dt className="text-[#666666]">Estimated Drilling Scope</dt>
+            <dt className="text-[#666666]">Project Scale</dt>
             <dd className="mt-1 font-semibold text-[#0A0A0A]">
-              {form.estimatedBoreholes} · {form.targetDepth}
+              {form.projectScale}
             </dd>
           </div>
           <div>
-            <dt className="text-[#666666]">Mobilization Target</dt>
+            <dt className="text-[#666666]">Preferred Start</dt>
             <dd className="mt-1 font-semibold text-[#0A0A0A]">
               {form.timeline}
             </dd>
@@ -128,7 +127,7 @@ export function InquiryForm({ services }: InquiryFormProps) {
           }}
           className="inline-flex items-center gap-2 border border-[#0A0A0A] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors"
         >
-          Submit Another Investigation Request
+          Submit Another Project Request
         </button>
       </div>
     );
@@ -142,14 +141,14 @@ export function InquiryForm({ services }: InquiryFormProps) {
     >
       <div className="border-b border-[#E0E0E0] pb-5">
         <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
-          Technical Scope &amp; BOQ Request
+          Project Brief &amp; Fee Request
         </p>
         <h2 className="mt-3 font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
-          Initiate Site Investigation
+          Request a Project Consultation
         </h2>
         <p className="mt-1.5 text-sm text-[#383838]">
-          Share your site location, borehole count, or laboratory testing
-          requirements for a formal engineering quotation.
+          Share your site location, building type or testing requirement for a
+          written scope, programme and fee proposal.
         </p>
       </div>
 
@@ -274,7 +273,7 @@ export function InquiryForm({ services }: InquiryFormProps) {
             onChange={(e) =>
               setForm({
                 ...form,
-                sector: e.target.value as ProjectSector | "Other Infrastructure",
+                sector: e.target.value as ProjectSector | "Other",
               })
             }
             className="w-full border border-[#C8C8C8] bg-[#F3F3F3]/60 px-3.5 py-2.5 text-sm text-[#0A0A0A] focus:bg-white focus:border-[#0A0A0A] focus:outline-none"
@@ -302,54 +301,55 @@ export function InquiryForm({ services }: InquiryFormProps) {
             required
             value={form.siteLocation}
             onChange={(e) => setForm({ ...form, siteLocation: e.target.value })}
-            placeholder="e.g., Jhamsikhel, Lalitpur / Mugling Corridor Km 14"
+            placeholder="e.g., Birtamode-5, Jhapa / Damak-8, Jhapa"
             className="w-full border border-[#C8C8C8] bg-[#F3F3F3]/60 px-3.5 py-2.5 text-sm text-[#0A0A0A] focus:bg-white focus:border-[#0A0A0A] focus:outline-none"
           />
         </div>
 
         <div>
           <label
-            htmlFor="estimatedBoreholes"
+            htmlFor="projectScale"
             className="block text-xs font-semibold text-[#0A0A0A] mb-1.5"
           >
-            Estimated Boreholes / Samples
+            Project Scale
           </label>
           <select
-            id="estimatedBoreholes"
-            name="estimatedBoreholes"
-            value={form.estimatedBoreholes}
+            id="projectScale"
+            name="projectScale"
+            value={form.projectScale}
             onChange={(e) =>
-              setForm({ ...form, estimatedBoreholes: e.target.value })
+              setForm({ ...form, projectScale: e.target.value })
             }
             className="w-full border border-[#C8C8C8] bg-[#F3F3F3]/60 px-3.5 py-2.5 text-sm text-[#0A0A0A] focus:bg-white focus:border-[#0A0A0A] focus:outline-none"
           >
-            <option>1 – 3 Boreholes</option>
-            <option>4 – 8 Boreholes</option>
-            <option>9 – 20 Boreholes</option>
-            <option>20+ Boreholes / Corridor</option>
-            <option>Lab Samples Only</option>
+            <option>Residential House / Villa</option>
+            <option>Multi-Storey Building</option>
+            <option>Commercial / Hospitality</option>
+            <option>Institutional / Campus</option>
+            <option>Infrastructure / Road / Bridge</option>
+            <option>Soil or Material Testing Only</option>
           </select>
         </div>
 
         <div>
           <label
-            htmlFor="targetDepth"
+            htmlFor="timeline"
             className="block text-xs font-semibold text-[#0A0A0A] mb-1.5"
           >
-            Target Exploration Depth
+            Preferred Start
           </label>
           <select
-            id="targetDepth"
-            name="targetDepth"
-            value={form.targetDepth}
-            onChange={(e) => setForm({ ...form, targetDepth: e.target.value })}
+            id="timeline"
+            name="timeline"
+            value={form.timeline}
+            onChange={(e) => setForm({ ...form, timeline: e.target.value })}
             className="w-full border border-[#C8C8C8] bg-[#F3F3F3]/60 px-3.5 py-2.5 text-sm text-[#0A0A0A] focus:bg-white focus:border-[#0A0A0A] focus:outline-none"
           >
-            <option>Up to 15m</option>
-            <option>20m – 35m</option>
-            <option>35m – 60m</option>
-            <option>60m+ Deep Core</option>
-            <option>Not Yet Determined</option>
+            <option>Immediately</option>
+            <option>Within 2 Weeks</option>
+            <option>Within 1 Month</option>
+            <option>1 – 3 Months</option>
+            <option>Planning / Budgeting Stage</option>
           </select>
         </div>
       </div>
@@ -359,7 +359,7 @@ export function InquiryForm({ services }: InquiryFormProps) {
           htmlFor="scopeNotes"
           className="block text-xs font-semibold text-[#0A0A0A] mb-1.5"
         >
-          Structural &amp; Terrain Notes
+          Project Notes
         </label>
         <textarea
           id="scopeNotes"
@@ -367,15 +367,15 @@ export function InquiryForm({ services }: InquiryFormProps) {
           rows={4}
           value={form.scopeNotes}
           onChange={(e) => setForm({ ...form, scopeNotes: e.target.value })}
-          placeholder="Specify building storeys/basements, bridge spans, rock coring needs, accessibility constraints, or target submission deadline..."
+          placeholder="Tell us about the plot size, number of storeys, existing drawings, soil testing needs, approval deadline or any site constraints..."
           className="w-full border border-[#C8C8C8] bg-[#F3F3F3]/60 px-3.5 py-2.5 text-sm text-[#0A0A0A] focus:bg-white focus:border-[#0A0A0A] focus:outline-none"
         />
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
         <p className="text-xs text-[#666666]">
-          Confidential technical review · Direct engineering response within 24
-          hours.
+          Confidential review · Direct engineering response within one business
+          day.
         </p>
         <button
           type="submit"

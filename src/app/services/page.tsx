@@ -5,9 +5,9 @@ import { MediaImage } from "@/components/ui/MediaImage";
 import { getServices } from "@/lib/cms/repository";
 
 export const metadata: Metadata = {
-  title: "Geotechnical Engineering Services",
+  title: "Engineering, Architecture & Construction Services",
   description:
-    "Explore soil investigation, rotary & diamond core drilling, IS/ASTM soil & rock laboratory testing, slope stabilization, deep foundation shoring, and geophysical surveys.",
+    "Explore soil testing and reporting, structural analysis, architectural planning, interior and exterior 3D design, rural and urban planning with DPR, estimating, property valuation, surveying and construction consulting.",
 };
 
 export default async function ServicesPage() {
@@ -19,15 +19,16 @@ export default async function ServicesPage() {
       <section className="logo-facets text-white pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#262626]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="mb-3.5 border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E10600] hero-subtext-shadow">
-            Practice Areas
+            What We Do
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.025em] leading-[1.1] text-white max-w-3xl hero-text-shadow">
-            Geotechnical Services
+            Engineering &amp; Design Services
           </h1>
           <p className="mt-4 text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed max-w-2xl hero-subtext-shadow">
-            End-to-end subsurface intelligence combining rotary borehole
-            drilling, wireline rock coring, calibrated central laboratory
-            mechanics, and finite-element foundation design.
+            Nine connected services covering the full life of a project — from
+            field survey and soil testing through structural analysis,
+            architecture, 3D visualization, costing, valuation and construction
+            supervision.
           </p>
 
           {/* Horizontal Discipline Jump Bar */}

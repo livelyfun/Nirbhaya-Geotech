@@ -4,9 +4,9 @@ import { InquiryForm } from "@/components/contact/InquiryForm";
 import { getServices, getSiteSettings } from "@/lib/cms/repository";
 
 export const metadata: Metadata = {
-  title: "Contact & Request Geotechnical Proposal",
+  title: "Contact & Request a Project Consultation",
   description:
-    "Request a borehole drilling quotation, laboratory test schedule, or geotechnical investigation proposal from Nirbhaya Geotech Engineering Company Pvt. Ltd.",
+    "Request a site visit, soil testing quotation, architectural design proposal, structural analysis or construction consultation from Nirbhaya Geotech Engineering Company in Birtamode-4, Jhapa.",
 };
 
 export default async function ContactPage() {
@@ -20,14 +20,15 @@ export default async function ContactPage() {
       <section className="logo-facets text-white pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#262626]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="mb-3.5 border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E10600] hero-subtext-shadow">
-            Proposal &amp; Rig Dispatch
+            Site Visit &amp; Project Proposal
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.025em] leading-[1.1] text-white max-w-3xl hero-text-shadow">
-            Request a Proposal
+            Start Your Project
           </h1>
           <p className="mt-4 text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed max-w-2xl hero-subtext-shadow">
-            Submit your project coordinates, borehole counts, or laboratory
-            testing scope for an itemized engineering quotation within 24 hours.
+            Tell us about your plot, building type or testing requirement. We
+            will confirm the scope, arrange a site visit and send a written
+            proposal with a clear programme and fee.
           </p>
         </div>
       </section>
@@ -42,15 +43,13 @@ export default async function ContactPage() {
                   Engineering Desk
                 </p>
                 <h2 className="mt-3 font-sans text-xl font-semibold text-[#0A0A0A]">
-                  {settings.shortName} Office &amp; Central Lab
+                  {settings.shortName} — Birtamode Office
                 </h2>
               </div>
 
               <dl className="space-y-5 text-sm">
                 <div className="border-t border-[#C8C8C8] pt-4">
-                  <dt className="text-xs text-[#666666]">
-                    Head Office &amp; Lab
-                  </dt>
+                  <dt className="text-xs text-[#666666]">Office Address</dt>
                   <dd className="mt-1 text-[#0A0A0A]">
                     {settings.address.line1}
                     <br />
@@ -58,29 +57,33 @@ export default async function ContactPage() {
                   </dd>
                 </div>
 
-                <div className="border-t border-[#C8C8C8] pt-4">
-                  <dt className="text-xs text-[#666666]">
-                    Telephone &amp; Rig Dispatch
-                  </dt>
-                  <dd className="mt-1 flex flex-col space-y-1 text-[#0A0A0A]">
-                    <a
-                      href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
-                      className="hover:text-[#CC0000] transition-colors"
-                    >
-                      {settings.contact.phonePrimary}
-                    </a>
-                    <a
-                      href={`tel:${settings.contact.phoneSecondary.replace(/[^+\d]/g, "")}`}
-                      className="hover:text-[#CC0000] transition-colors"
-                    >
-                      {settings.contact.phoneSecondary}
-                    </a>
-                  </dd>
-                </div>
+                {settings.contact.phonePrimary ? (
+                  <div className="border-t border-[#C8C8C8] pt-4">
+                    <dt className="text-xs text-[#666666]">
+                      Telephone &amp; WhatsApp
+                    </dt>
+                    <dd className="mt-1 flex flex-col space-y-1 text-[#0A0A0A]">
+                      <a
+                        href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
+                        className="hover:text-[#CC0000] transition-colors"
+                      >
+                        {settings.contact.phonePrimary}
+                      </a>
+                      {settings.contact.phoneSecondary ? (
+                        <a
+                          href={`tel:${settings.contact.phoneSecondary.replace(/[^+\d]/g, "")}`}
+                          className="hover:text-[#CC0000] transition-colors"
+                        >
+                          {settings.contact.phoneSecondary}
+                        </a>
+                      ) : null}
+                    </dd>
+                  </div>
+                ) : null}
 
                 <div className="border-t border-[#C8C8C8] pt-4">
                   <dt className="text-xs text-[#666666]">
-                    Tender &amp; BOQ Email
+                    Project &amp; Proposal Email
                   </dt>
                   <dd className="mt-1 text-[#0A0A0A]">
                     <a
@@ -101,8 +104,9 @@ export default async function ContactPage() {
               </dl>
 
               <p className="pt-4 border-t border-[#C8C8C8] text-xs text-[#383838] leading-relaxed">
-                Sample drop-offs for Soil &amp; Rock Laboratory testing are
-                accepted Sunday through Friday without prior appointment.
+                Site visits, soil sample drop-offs and design consultations are
+                scheduled Sunday through Friday. Email us with your location and
+                preferred time.
               </p>
             </div>
           </aside>

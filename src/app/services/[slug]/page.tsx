@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { getServiceBySlug, getServices } from "@/lib/cms/repository";
 
+export const instant = false;
+
 export async function generateStaticParams() {
   const services = await getServices();
   return services.map((service) => ({ slug: service.slug }));
@@ -95,7 +97,7 @@ export default async function ServiceDetailPage({
             {/* Field Methods */}
             <div className="border-t border-[#E0E0E0] pt-8">
               <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[0.02em] text-[#0A0A0A] mb-5">
-                Field Investigation &amp; Testing Methodology
+                Scope of Work &amp; Methodology
               </h2>
               <ul className="divide-y divide-[#E0E0E0] border-y border-[#E0E0E0]">
                 {service.fieldMethods.map((method) => (
@@ -116,7 +118,7 @@ export default async function ServiceDetailPage({
             {/* Deliverables */}
             <div className="border-t border-[#E0E0E0] pt-8">
               <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[0.02em] text-[#0A0A0A] mb-5">
-                Engineering Deliverables &amp; Report Outputs
+                Deliverables &amp; Report Outputs
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
                 {service.deliverables.map((del, idx) => (
@@ -136,7 +138,7 @@ export default async function ServiceDetailPage({
             {/* Equipment Used */}
             <div className="border-t border-[#E0E0E0] pt-8">
               <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[0.02em] text-[#0A0A0A] mb-5">
-                Dedicated Rigs &amp; Instrumentation
+                Tools, Software &amp; Equipment
               </h2>
               <ul className="space-y-3">
                 {service.equipmentUsed.map((eq) => (
@@ -174,7 +176,7 @@ export default async function ServiceDetailPage({
 
               <div className="pt-5 border-t border-[#C8C8C8] space-y-4">
                 <p className="text-xs text-[#383838] leading-relaxed">
-                  Need rig availability or itemized BOQ rates for{" "}
+                  Need a scope, programme or fee proposal for{" "}
                   {service.shortTitle}?
                 </p>
                 <Link

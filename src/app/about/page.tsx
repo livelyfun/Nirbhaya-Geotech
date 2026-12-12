@@ -6,9 +6,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getSiteSettings, getTeamMembers } from "@/lib/cms/repository";
 
 export const metadata: Metadata = {
-  title: "About & Engineering Leadership",
+  title: "About the Practice & Engineering Leadership",
   description:
-    "Learn about Nirbhaya Geotech Engineering Company Pvt. Ltd., our NEC-registered geotechnical engineers, QHSE safety protocols, and South Asian project heritage.",
+    "Nirbhaya Geotech Engineering Company Pvt. Ltd. is an integrated engineering, architecture and construction consultancy established in Birtamode-4, Jhapa in 2020.",
 };
 
 export default async function AboutPage() {
@@ -29,9 +29,9 @@ export default async function AboutPage() {
             About Nirbhaya Geotech
           </h1>
           <p className="text-base sm:text-[17px] text-[#D1D1D1] leading-relaxed max-w-2xl hero-subtext-shadow">
-            Founded by geotechnical and engineering geology specialists,{" "}
-            {settings.companyName} bridges deep field exploration with
-            actionable structural foundation parameters.
+            Established in Birtamode in 2020, {settings.companyName} brings
+            engineering, architecture, soil testing, 3D visualization and
+            construction services into one coordinated practice.
           </p>
           <p className="pt-2 text-xs font-mono text-[#8E8E8E]">
             {settings.registrationNote}
@@ -45,8 +45,8 @@ export default async function AboutPage() {
           <figure>
             <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-[#F3F3F3] border border-[#E0E0E0]">
               <Image
-                src="/images/about-team.png"
-                alt="Senior geotechnical engineers reviewing borehole logs and rock core samples"
+                src="/images/projects/resort-courtyard.jpg"
+                alt="Garden courtyard hospitality project designed in Birtamode, Jhapa"
                 fill
                 priority
                 sizes="(max-width: 1280px) 100vw, 1280px"
@@ -54,8 +54,8 @@ export default async function AboutPage() {
               />
             </div>
             <figcaption className="mt-2.5 text-xs text-[#666666]">
-              Senior geotechnical engineers reviewing borehole logs and rock
-              core samples
+              Selected work — garden courtyard hospitality project, Birtamode,
+              Jhapa.
             </figcaption>
           </figure>
         </div>
@@ -66,26 +66,26 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Practice Pillars"
-            title="Technical Accountability & Safety"
-            description="Himalayan geology demands verified measurements. Our field crews and lab analysts operate under traceable quality assurance and strict site safety."
+            title="One Team from Ground to Handover"
+            description="We keep survey, testing, design and construction knowledge inside the same practice — so decisions are made with the full project in view, not in isolated silos."
           />
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
                 index: "01",
-                title: "Dual-Signatory Engineering Review",
-                text: "Every borehole log, triaxial curve, and bearing capacity recommendation undergoes independent verification by a senior NEC Class 'A' geotechnical engineer prior to issue.",
+                title: "One Coordinated Team",
+                text: "Surveyors, soil testers, structural engineers, architects and 3D designers work from the same drawings. The result is fewer clashes, fewer assumptions and a smoother approval process.",
               },
               {
                 index: "02",
-                title: "Zero-Incident Field Mobilization",
-                text: "Strict PPE compliance, river-jetty life safety harnesses, slope rockfall spotters, and daily rig hydraulic inspections across remote mountain and urban sites.",
+                title: "Evidence Before Design",
+                text: "Topographic surveys and soil testing establish the real site conditions before foundations and structural grids are fixed. Recommendations are written plainly for owners, engineers and contractors.",
               },
               {
                 index: "03",
-                title: "Transparent Chain of Custody",
-                text: "GPS-tagged borehole coordinates, photographed core boxes, wax-sealed Shelby UDS tubes, and calibrated load-cell logs accompany every project deliverable.",
+                title: "Clear Cost & Delivery",
+                text: "Every design package is paired with measured quantities, a transparent BOQ and a realistic programme, so the client knows what the drawings will cost to build.",
               },
             ].map((pillar) => (
               <div
@@ -112,7 +112,7 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-12">
           <SectionHeading
             eyebrow="Engineering Leadership"
-            title="Principal Geologists & Directors"
+            title="Principal Engineer & Director"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-[#E0E0E0]">
@@ -158,11 +158,11 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
-              Partner with Nirbhaya Geotech
+              Visit the Birtamode Office
             </h2>
             <p className="text-sm text-[#383838]">
-              Schedule a pre-tender technical discussion or visit our Lalitpur
-              central testing laboratory.
+              Schedule a site visit, soil sampling programme or design
+              discussion at our Birtamode-4 office.
             </p>
           </div>
           <Link

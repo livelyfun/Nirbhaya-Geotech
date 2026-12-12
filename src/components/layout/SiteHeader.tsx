@@ -9,7 +9,7 @@ import { useState } from "react";
 const NAV_ITEMS = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/laboratory", label: "Laboratory" },
+  { href: "/laboratory", label: "Soil Testing" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -31,18 +31,14 @@ export function SiteHeader() {
           className="flex items-center gap-3.5 shrink-0 group"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="relative flex items-center justify-center px-1 shrink-0">
-            <span
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.09)_0%,rgba(225,6,0,0.06)_48%,transparent_75%)]"
-              aria-hidden="true"
-            />
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center bg-[#F7F7F7] p-1.5 ring-1 ring-white/10">
             <Image
               src="/brand/logo-mark.png"
               alt="Nirbhaya Geotech Engineering Logo"
               width={512}
               height={432}
               unoptimized
-              className="relative h-13 sm:h-14 w-auto object-contain [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.45))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_0_12px_rgba(225,6,0,0.22))] transition-[filter] duration-200 group-hover:[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.65))_drop-shadow(0_2px_8px_rgba(0,0,0,0.95))_drop-shadow(0_0_16px_rgba(225,6,0,0.38))]"
+              className="h-full w-full object-contain"
               priority
             />
           </span>

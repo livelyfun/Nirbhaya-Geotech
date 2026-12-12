@@ -7,9 +7,9 @@ import type { LabTestCategory, LabTestItem } from "@/types/cms";
 const CATEGORIES: Array<"All" | LabTestCategory> = [
   "All",
   "Soil Mechanics",
-  "Rock Mechanics",
   "Field Investigation",
-  "Geophysical",
+  "Concrete & Steel",
+  "Surveying",
 ];
 
 interface LabTestMatrixProps {
@@ -70,7 +70,7 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter by test name or IS/ASTM code..."
+            placeholder="Filter by test name, IS/ASTM code or survey..."
             aria-label="Filter laboratory tests"
             className="w-full border-b border-[#C8C8C8] bg-transparent pl-6 pr-2 py-2 text-sm text-[#0A0A0A] placeholder:text-[#666666] focus:outline-none focus:border-[#0A0A0A]"
           />
@@ -180,8 +180,8 @@ export function LabTestMatrix({ tests }: LabTestMatrixProps) {
 
       {filtered.length === 0 ? (
         <div className="border-y border-[#E0E0E0] py-10 text-center text-sm text-[#383838]">
-          No laboratory or field test matches &ldquo;{search}&rdquo;. Try
-          searching by IS 2720, ASTM, Triaxial, CBR, or ERT.
+          No test matches &ldquo;{search}&rdquo;. Try searching by IS 2720,
+          ASTM, Triaxial, CBR, Concrete or Survey.
         </div>
       ) : null}
     </div>

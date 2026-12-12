@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { getProjectBySlug, getProjects } from "@/lib/cms/repository";
 
+export const instant = false;
+
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((project) => ({ slug: project.slug }));
@@ -113,10 +115,10 @@ export default async function ProjectDetailPage({
           <div className="lg:col-span-8 space-y-10">
             <div className="space-y-3">
               <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
-                Subsurface Challenge
+                Design Brief
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
-                Geological &amp; Site Constraints
+                Site Context &amp; Project Brief
               </h2>
               <p className="text-sm sm:text-base text-[#383838] leading-relaxed">
                 {project.challenge}
@@ -125,10 +127,10 @@ export default async function ProjectDetailPage({
 
             <div className="border-t border-[#E0E0E0] pt-8 space-y-3">
               <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
-                Field &amp; Laboratory Execution
+                Design &amp; Engineering Process
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
-                Investigation Methodology
+                Planning, Coordination &amp; 3D Visualization
               </h2>
               <p className="text-sm sm:text-base text-[#383838] leading-relaxed">
                 {project.methodology}
@@ -137,10 +139,10 @@ export default async function ProjectDetailPage({
 
             <div className="border-t border-[#E0E0E0] pt-8 space-y-3">
               <p className="border-l-2 border-[#E10600] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#CC0000]">
-                Engineering Impact
+                Project Outcome
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#0A0A0A]">
-                Foundation &amp; Design Outcome
+                Delivered Design &amp; Built Result
               </h2>
               <p className="text-sm sm:text-base text-[#383838] leading-relaxed">
                 {project.outcome}
@@ -168,10 +170,15 @@ export default async function ProjectDetailPage({
                   </dd>
                 </div>
                 <div className="border-b border-[#C8C8C8] pb-3.5">
-                  <dt className="text-xs text-[#666666]">Drilling Scope</dt>
-                  <dd className="mt-1 font-mono text-xs font-medium text-[#0A0A0A]">
-                    {project.boreholes} Boreholes · {project.maxDepthMeters} m
-                    Max Depth
+                  <dt className="text-xs text-[#666666]">Scope of Work</dt>
+                  <dd className="mt-1 text-sm font-semibold text-[#0A0A0A]">
+                    {project.scope}
+                  </dd>
+                </div>
+                <div className="border-b border-[#C8C8C8] pb-3.5">
+                  <dt className="text-xs text-[#666666]">Services</dt>
+                  <dd className="mt-1 text-xs text-[#0A0A0A]">
+                    {project.services.join(" · ")}
                   </dd>
                 </div>
                 <div className="pb-1">
@@ -188,7 +195,7 @@ export default async function ProjectDetailPage({
                 href="/contact"
                 className="flex items-center justify-center gap-2 w-full bg-[#E10600] hover:bg-[#B80400] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
               >
-                Plan a Similar Investigation
+                Discuss a Similar Project
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -212,7 +219,7 @@ export default async function ProjectDetailPage({
                       {item.title}
                     </p>
                     <p className="font-mono text-[11px] text-[#666666]">
-                      {item.boreholes} BH · {item.maxDepthMeters}m
+                      {item.year} · {item.scope}
                     </p>
                   </Link>
                 ))}

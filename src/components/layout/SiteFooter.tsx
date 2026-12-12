@@ -18,18 +18,14 @@ export async function SiteFooter() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-4 group">
-              <span className="relative flex items-center justify-center px-1 shrink-0">
-                <span
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08)_0%,rgba(225,6,0,0.05)_48%,transparent_75%)]"
-                  aria-hidden="true"
-                />
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center bg-[#F7F7F7] p-1.5 ring-1 ring-white/10">
                 <Image
                   src="/brand/logo-mark.png"
                   alt="Nirbhaya Geotech Engineering Logo"
                   width={512}
                   height={432}
                   unoptimized
-                  className="relative h-14 w-auto object-contain [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.45))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_0_12px_rgba(225,6,0,0.22))]"
+                  className="h-full w-full object-contain"
                 />
               </span>
               <div className="leading-none">
@@ -75,7 +71,7 @@ export async function SiteFooter() {
                   href="/projects"
                   className="hover:text-white transition-colors"
                 >
-                  Case Studies
+                  Projects
                 </Link>
               </li>
               <li>
@@ -83,7 +79,7 @@ export async function SiteFooter() {
                   href="/laboratory"
                   className="hover:text-white transition-colors"
                 >
-                  Soil &amp; Rock Lab
+                  Soil Testing
                 </Link>
               </li>
               <li>
@@ -91,7 +87,7 @@ export async function SiteFooter() {
                   href="/about"
                   className="hover:text-white transition-colors"
                 >
-                  About &amp; Leadership
+                  About the Practice
                 </Link>
               </li>
               <li>
@@ -99,7 +95,7 @@ export async function SiteFooter() {
                   href="/contact"
                   className="hover:text-white transition-colors"
                 >
-                  Request Proposal
+                  Contact
                 </Link>
               </li>
             </ul>
@@ -135,20 +131,24 @@ export async function SiteFooter() {
                 <br />
                 {settings.address.city}, {settings.address.country}
               </p>
-              <div className="flex flex-col space-y-1">
-                <a
-                  href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
-                  className="hover:text-white transition-colors"
-                >
-                  {settings.contact.phonePrimary}
-                </a>
-                <a
-                  href={`tel:${settings.contact.phoneSecondary.replace(/[^+\d]/g, "")}`}
-                  className="hover:text-white transition-colors"
-                >
-                  {settings.contact.phoneSecondary}
-                </a>
-              </div>
+              {settings.contact.phonePrimary ? (
+                <div className="flex flex-col space-y-1">
+                  <a
+                    href={`tel:${settings.contact.phonePrimary.replace(/[^+\d]/g, "")}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {settings.contact.phonePrimary}
+                  </a>
+                  {settings.contact.phoneSecondary ? (
+                    <a
+                      href={`tel:${settings.contact.phoneSecondary.replace(/[^+\d]/g, "")}`}
+                      className="hover:text-white transition-colors"
+                    >
+                      {settings.contact.phoneSecondary}
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
               <p>
                 <a
                   href={`mailto:${settings.contact.email}`}
@@ -171,8 +171,8 @@ export async function SiteFooter() {
             reserved.
           </p>
           <p>
-            Subsurface Investigation · Soil &amp; Rock Mechanics · Foundation
-            Engineering
+            Architecture · Structural Engineering · Soil Testing · Construction
+            · Valuation
           </p>
         </div>
       </div>

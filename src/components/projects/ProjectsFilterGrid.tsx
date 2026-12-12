@@ -8,10 +8,11 @@ import type { Project, ProjectSector } from "@/types/cms";
 
 const SECTORS: Array<"All" | ProjectSector> = [
   "All",
-  "Bridge & Highway",
-  "Hydropower",
-  "High-Rise & Commercial",
-  "Slope & Landslide",
+  "Residential",
+  "Commercial",
+  "Hospitality",
+  "Institutional",
+  "Infrastructure",
 ];
 
 interface ProjectsFilterGridProps {
@@ -34,6 +35,8 @@ export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
         project.title.toLowerCase().includes(q) ||
         project.location.toLowerCase().includes(q) ||
         project.client.toLowerCase().includes(q) ||
+        project.scope.toLowerCase().includes(q) ||
+        project.services.some((service) => service.toLowerCase().includes(q)) ||
         project.summary.toLowerCase().includes(q);
       return matchesSector && matchesQuery;
     });
@@ -138,9 +141,7 @@ export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
                   {" · "}
                   {project.year}
                   {" · "}
-                  <span className="font-mono">
-                    {project.boreholes} BH / {project.maxDepthMeters}m
-                  </span>
+                  {project.scope}
                 </p>
 
                 <h2 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.015em] text-[#0A0A0A] leading-snug">
@@ -155,6 +156,7 @@ export function ProjectsFilterGrid({ projects }: ProjectsFilterGridProps) {
                 <p className="text-xs text-[#666666]">
                   {project.location} · {project.client}
                 </p>
+
 
                 <p className="text-sm text-[#383838] leading-relaxed flex-1 pt-1">
                   {project.summary}
