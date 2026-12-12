@@ -413,10 +413,10 @@ export default async function HomePage() {
 
             <div className="flex flex-wrap items-center gap-6">
               <Link
-                href="/laboratory"
+                href="/services/soil-testing-reporting"
                 className="inline-flex items-center gap-2 bg-[#E10600] hover:bg-[#B80400] text-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
               >
-                View Testing Services
+                Soil Testing Service
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link

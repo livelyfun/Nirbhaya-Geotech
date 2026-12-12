@@ -1,7 +1,6 @@
 import { cacheLife } from "next/cache";
+import { ARTICLES } from "./articles";
 import {
-  EQUIPMENT_FLEET,
-  LAB_TESTS,
   PROCESS_STEPS,
   PROJECTS,
   SERVICES,
@@ -9,8 +8,8 @@ import {
   TEAM_MEMBERS,
 } from "./mock-data";
 import type {
-  EquipmentItem,
-  LabTestItem,
+  Article,
+  ArticleCategory,
   ProcessStep,
   Project,
   Service,
@@ -72,16 +71,54 @@ export async function getProjectBySlug(
   return PROJECTS.find((project) => project.slug === slug);
 }
 
-export async function getLabTests(): Promise<LabTestItem[]> {
+export async function getArticles(): Promise<Article[]> {
   "use cache";
   cacheLife("hours");
-  return LAB_TESTS;
+  return [...ARTICLES].sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
 }
 
-export async function getEquipment(): Promise<EquipmentItem[]> {
+export async function getFeaturedArticle(): Promise<Article | undefined> {
   "use cache";
   cacheLife("hours");
-  return EQUIPMENT_FLEET;
+  return ARTICLES.find((article) => article.featured) ?? ARTICLES[0];
+}
+
+export async function getArticleBySlug(
+  slug: string
+): Promise<Article | undefined> {
+  "use cache";
+  cacheLife("hours");
+  return ARTICLES.find((article) => article.slug === slug);
+}
+
+export async function getArticleCategories(): Promise<ArticleCategory[]> {
+  "use cache";
+  cacheLife("hours");
+  return Array.from(new Set(ARTICLES.map((article) => article.category)));
+}
+
+export async function getRelatedArticles(
+  slug: string,
+  limit = 2
+): Promise<Article[]> {
+  "use cache";
+  cacheLife("hours");
+  const current = ARTICLES.find((article) => article.slug === slug);
+  if (!current) return ARTICLES.slice(0, limit);
+
+  const sameCategory = ARTICLES.filter(
+    (article) =>
+      article.slug !== slug && article.category === current.category
+  );
+  const others = ARTICLES.filter(
+    (article) =>
+      article.slug !== slug && article.category !== current.category
+  );
+
+  return [...sameCategory, ...others].slice(0, limit);
 }
 
 export async function getTeamMembers(): Promise<TeamMember[]> {

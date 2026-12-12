@@ -5,11 +5,12 @@ export type ProjectSector =
   | "Institutional"
   | "Infrastructure";
 
-export type LabTestCategory =
-  | "Soil Mechanics"
-  | "Field Investigation"
-  | "Concrete & Steel"
-  | "Surveying";
+export type ArticleCategory =
+  | "Ground & Foundations"
+  | "Design & Build"
+  | "Case Notes"
+  | "Local Guides"
+  | "Lab & Materials";
 
 export interface MediaAsset {
   /** Local fallback path in /public during Phase 1 or full URL in Phase 2 */
@@ -100,27 +101,6 @@ export interface Project {
   image: MediaAsset;
 }
 
-export interface LabTestItem {
-  id: string;
-  code: string;
-  name: string;
-  category: LabTestCategory;
-  standard: string;
-  sampleType: string;
-  turnaroundDays: string;
-  application: string;
-}
-
-export interface EquipmentItem {
-  id: string;
-  name: string;
-  category: string;
-  modelSpec: string;
-  capacity: string;
-  quantity: string;
-  application: string;
-}
-
 export interface TeamMember {
   id: string;
   name: string;
@@ -137,6 +117,35 @@ export interface ProcessStep {
   title: string;
   summary: string;
   deliverable: string;
+}
+
+export type ArticleBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "quote"; text: string; attribution?: string }
+  | { type: "figure"; asset: MediaAsset; caption?: string };
+
+export interface Article {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: ArticleCategory;
+  tags: string[];
+  publishedAt: string;
+  readingTime: string;
+  authorName: string;
+  authorRole: string;
+  cover: MediaAsset;
+  featured: boolean;
+  body: ArticleBlock[];
+  relatedProjectSlug?: string;
+  relatedServiceSlugs?: string[];
+  seo: {
+    title: string;
+    description: string;
+  };
 }
 
 export interface InquiryPayload {

@@ -7,7 +7,7 @@ Corporate geotechnical engineering web application built with **Next.js (App Rou
   - `/` — Architectural Hero, Core Geotechnical Services, 4-Stage Workflow, Featured Case Studies, Central Lab Spotlight, Standards Compliance, and Proposal CTA
   - `/services` & `/services/[slug]` — Detailed geotechnical & drilling service scopes
   - `/projects` & `/projects/[slug]` — Interactive sector-filterable infrastructure case studies
-  - `/laboratory` — Interactive Soil, Rock, Field & Geophysical testing directory + equipment fleet
+  - `/journal` & `/journal/[slug]` — **Groundwork**, the practice journal: field notes, engineering explainers and project stories
   - `/about` — Company profile, QHSE pillars, and leadership team
   - `/contact` — Proposal / site investigation inquiry form with service pre-selection
 - **CMS-Ready Architecture**:
@@ -30,7 +30,7 @@ pnpm start
 ```
 
 ## Phase 2 Roadmap (Neon Serverless Postgres + Cloudinary + Admin CMS)
-1. Provision Neon Postgres (`@neondatabase/serverless`) with tables for `site_settings`, `services`, `projects`, `lab_tests`, `equipment`, `team_members`, and `inquiries`.
+1. Provision Neon Postgres (`@neondatabase/serverless`) with tables for `site_settings`, `services`, `projects`, `articles`, `team_members`, and `inquiries`.
 2. Replace mock returns in `src/lib/cms/repository.ts` with parameterized Neon SQL queries and `revalidateTag` on mutations.
 3. Connect `InquiryForm` (`src/components/contact/InquiryForm.tsx`) to `POST /api/inquiries` for persistent lead capture.
 4. Configure `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` for signed media uploads inside the Phase 2 `/admin` CMS dashboard.
