@@ -105,10 +105,14 @@ export interface TeamMember {
   id: string;
   name: string;
   role: string;
+  /** Short working philosophy shown as a pull-quote on the team card */
+  motto: string;
   credentials: string;
   experienceYears: number;
   specialization: string;
   bio: string;
+  /** Optional portrait; a monogram tile is rendered when omitted */
+  image?: MediaAsset;
 }
 
 export interface ProcessStep {

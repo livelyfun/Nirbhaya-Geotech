@@ -784,12 +784,52 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: "tm-01",
     name: "Er. Ankit Dahal",
     role: "Managing Director & Principal Engineer",
+    motto: "The ground sets the rules. Good design listens before it draws.",
     credentials:
       "M.Tech Geotechnical Engineering • B.E. Civil Engineering • NEC Registered Engineer",
     experienceYears: 8,
     specialization:
       "Geotechnical Investigation, Structural Analysis, 2D/3D Design & Construction Supervision",
     bio: "Leads Nirbhaya Geotech's integrated engineering and design practice in Birtamode. His work spans soil investigation and reporting, structural analysis, architectural planning, 3D visualization, estimating, valuation and construction supervision. He works across AutoCAD, ETABS, STAAD, SketchUp, Lumion and PLAXIS, and has delivered residential, commercial, institutional and hospitality projects across Jhapa and eastern Nepal.",
+  },
+  {
+    id: "tm-02",
+    name: "Er. Nisha Karki",
+    role: "Structural Design Engineer",
+    motto:
+      "If a calculation cannot be explained plainly, the design is not finished.",
+    credentials:
+      "M.Sc. Structural Engineering • B.E. Civil Engineering • NEC Registered Engineer",
+    experienceYears: 6,
+    specialization:
+      "RCC & Steel Design, Seismic Analysis, Foundation Detailing & ETABS Modelling",
+    bio: "Translates soil reports and architectural intent into buildable structural systems. She runs the ETABS and STAAD models, checks seismic demand against NBC 105, and prepares the reinforcement drawings and bar bending schedules that contractors build from. Her detailing keeps columns, beams and footings consistent from the first grid line to the last.",
+  },
+  {
+    id: "tm-03",
+    name: "Er. Suman Rai",
+    role: "Geotechnical Engineer & Soil Lab Lead",
+    motto:
+      "Every safe foundation begins with an honest sample and a careful test.",
+    credentials:
+      "M.E. Geotechnical Engineering • B.E. Civil Engineering • NEC Registered Engineer",
+    experienceYears: 7,
+    specialization:
+      "Soil Investigation, SPT & Borelogging, Laboratory Testing & Foundation Recommendations",
+    bio: "Runs field investigation programmes and the in-house soil laboratory — boreholes, SPT, undisturbed sampling, index and shear testing, consolidation and CBR. He writes the soil reports that set safe bearing capacity, footing sizing and settlement expectations, and works alongside the structural team so the recommendations reach the drawings unchanged.",
+  },
+  {
+    id: "tm-04",
+    name: "Ar. Bipana Limbu",
+    role: "Architect & 3D Visualization Lead",
+    motto:
+      "Show the building clearly before the first brick is laid.",
+    credentials:
+      "B.Arch • Registered Architect • Council of Architecture Member",
+    experienceYears: 5,
+    specialization:
+      "Architectural Planning, Interior Coordination, 3D Visualization & Municipal Drawing Sets",
+    bio: "Develops the architectural planning, elevations and interior coordination for residential, commercial and hospitality projects. She builds the photorealistic SketchUp and Lumion views that clients approve before construction, and prepares the municipal drawing sets, area statements and setback drawings needed for approval in Jhapa's local bodies.",
   },
 ];
 
