@@ -18,16 +18,14 @@ export async function SiteFooter() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-4 group">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center bg-[#F7F7F7] p-1.5 ring-1 ring-white/10">
-                <Image
-                  src="/brand/logo-mark.png"
-                  alt="Nirbhaya Geotech Engineering Logo"
-                  width={512}
-                  height={432}
-                  unoptimized
-                  className="h-full w-full object-contain"
-                />
-              </span>
+              <Image
+                src="/brand/logo-mark.png"
+                alt="Nirbhaya Geotech Engineering Company Pvt. Ltd."
+                width={512}
+                height={432}
+                sizes="160px"
+                className="h-16 w-auto object-contain transition-opacity group-hover:opacity-90"
+              />
               <div className="leading-none">
                 <p className="font-display text-base sm:text-lg font-semibold text-white tracking-[0.06em]">
                   NIRBHAYA GEOTECH
@@ -76,10 +74,10 @@ export async function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/laboratory"
+                  href="/journal"
                   className="hover:text-white transition-colors"
                 >
-                  Soil Testing
+                  Journal
                 </Link>
               </li>
               <li>

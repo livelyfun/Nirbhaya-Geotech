@@ -9,7 +9,7 @@ import { useState } from "react";
 const NAV_ITEMS = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/laboratory", label: "Soil Testing" },
+  { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -28,20 +28,18 @@ export function SiteHeader() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-3.5 shrink-0 group"
+          className="flex shrink-0 items-center gap-3.5 group"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center bg-[#F7F7F7] p-1.5 ring-1 ring-white/10">
-            <Image
-              src="/brand/logo-mark.png"
-              alt="Nirbhaya Geotech Engineering Logo"
-              width={512}
-              height={432}
-              unoptimized
-              className="h-full w-full object-contain"
-              priority
-            />
-          </span>
+          <Image
+            src="/brand/logo-mark.png"
+            alt="Nirbhaya Geotech Engineering Company Pvt. Ltd."
+            width={512}
+            height={432}
+            sizes="128px"
+            priority
+            className="h-14 w-auto object-contain transition-opacity group-hover:opacity-90"
+          />
           <div className="flex flex-col leading-none">
             <span className="font-display text-base sm:text-lg font-semibold tracking-[0.06em] text-white group-hover:text-[#E10600] transition-colors hero-subtext-shadow">
               NIRBHAYA GEOTECH
