@@ -99,7 +99,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/projects"
-                className="inline-flex items-center justify-center gap-2 border border-white/40 bg-[#0A0A0A]/35 backdrop-blur-xs hover:bg-white hover:text-[#0A0A0A] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 border border-white/40 bg-[#0A0A0A]/55 lg:bg-[#0A0A0A]/35 lg:backdrop-blur-xs hover:bg-white hover:text-[#0A0A0A] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
               >
                 Explore Our Work
                 <ArrowUpRight className="h-3.5 w-3.5" />

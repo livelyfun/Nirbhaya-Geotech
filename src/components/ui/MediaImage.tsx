@@ -84,8 +84,10 @@ export function MediaImage({
     : undefined;
 
   // Next.js 16 rule: do not combine `preload` with `loading` or `fetchPriority`.
+  // Using `loading="eager"` + `fetchPriority="high"` ensures mobile Chrome
+  // prioritizes the LCP image over scripts, fonts, and lower-priority images.
   const loadingProps = shouldPreload
-    ? { preload: true as const }
+    ? { loading: "eager" as const, fetchPriority: "high" as const }
     : {
         ...(loading ? { loading } : {}),
         ...(fetchPriority ? { fetchPriority } : {}),

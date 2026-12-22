@@ -63,7 +63,7 @@ export function buildCloudinaryLoaderUrl(
   const targetWidth = options.width ? Math.min(width, options.width) : width;
   const transforms: string[] = [
     "f_auto",
-    `q_${options.quality ?? "auto:good"}`,
+    `q_${options.quality ?? "auto"}`,
     `w_${targetWidth}`,
   ];
   if (options.height) transforms.push(`h_${options.height}`);
