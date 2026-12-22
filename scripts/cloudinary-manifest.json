@@ -1,0 +1,212 @@
+{
+  "/images/about-team.png": {
+    "key": "/images/about-team.png",
+    "localPath": "public/images/about-team.png",
+    "publicId": "nirbhaya/images/about-team",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865285/nirbhaya/images/about-team.png",
+    "width": 1200,
+    "height": 896,
+    "format": "png",
+    "folder": "nirbhaya/images"
+  },
+  "/images/hero-birtamode-duplex.jpg": {
+    "key": "/images/hero-birtamode-duplex.jpg",
+    "localPath": "public/images/hero-birtamode-duplex.jpg",
+    "publicId": "nirbhaya/images/hero-birtamode-duplex",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865286/nirbhaya/images/hero-birtamode-duplex.jpg",
+    "width": 2048,
+    "height": 930,
+    "format": "jpg",
+    "folder": "nirbhaya/images"
+  },
+  "/images/hero-geotech.png": {
+    "key": "/images/hero-geotech.png",
+    "localPath": "public/images/hero-geotech.png",
+    "publicId": "nirbhaya/images/hero-geotech",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865289/nirbhaya/images/hero-geotech.png",
+    "width": 1376,
+    "height": 768,
+    "format": "png",
+    "folder": "nirbhaya/images"
+  },
+  "/images/project-bridge.png": {
+    "key": "/images/project-bridge.png",
+    "localPath": "public/images/project-bridge.png",
+    "publicId": "nirbhaya/images/project-bridge",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865293/nirbhaya/images/project-bridge.png",
+    "width": 1376,
+    "height": 768,
+    "format": "png",
+    "folder": "nirbhaya/images"
+  },
+  "/images/project-highrise.png": {
+    "key": "/images/project-highrise.png",
+    "localPath": "public/images/project-highrise.png",
+    "publicId": "nirbhaya/images/project-highrise",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865314/nirbhaya/images/project-highrise.png",
+    "width": 1376,
+    "height": 768,
+    "format": "png",
+    "folder": "nirbhaya/images"
+  },
+  "/images/service-drilling.png": {
+    "key": "/images/service-drilling.png",
+    "localPath": "public/images/service-drilling.png",
+    "publicId": "nirbhaya/images/service-drilling",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865321/nirbhaya/images/service-drilling.png",
+    "width": 1200,
+    "height": 896,
+    "format": "png",
+    "folder": "nirbhaya/images"
+  },
+  "/images/service-lab.png": {
+    "key": "/images/service-lab.png",
+    "localPath": "public/images/service-lab.png",
+    "publicId": "nirbhaya/images/service-lab",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865334/nirbhaya/images/service-lab.png",
+    "width": 1200,
+    "height": 896,
+    "format": "png",
+    "folder": "nirbhaya/images"
+  },
+  "/images/service-slope.png": {
+    "key": "/images/service-slope.png",
+    "localPath": "public/images/service-slope.png",
+    "publicId": "nirbhaya/images/service-slope",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865339/nirbhaya/images/service-slope.png",
+    "width": 1200,
+    "height": 896,
+    "format": "png",
+    "folder": "nirbhaya/images"
+  },
+  "/images/projects/classical-white-villa.jpg": {
+    "key": "/images/projects/classical-white-villa.jpg",
+    "localPath": "public/images/projects/classical-white-villa.jpg",
+    "publicId": "nirbhaya/projects/classical-white-villa",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865342/nirbhaya/projects/classical-white-villa.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/coffee-beans-commercial.jpg": {
+    "key": "/images/projects/coffee-beans-commercial.jpg",
+    "localPath": "public/images/projects/coffee-beans-commercial.jpg",
+    "publicId": "nirbhaya/projects/coffee-beans-commercial",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865345/nirbhaya/projects/coffee-beans-commercial.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/contemporary-villa.jpg": {
+    "key": "/images/projects/contemporary-villa.jpg",
+    "localPath": "public/images/projects/contemporary-villa.jpg",
+    "publicId": "nirbhaya/projects/contemporary-villa",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865348/nirbhaya/projects/contemporary-villa.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/luxury-rooftop-villa.jpg": {
+    "key": "/images/projects/luxury-rooftop-villa.jpg",
+    "localPath": "public/images/projects/luxury-rooftop-villa.jpg",
+    "publicId": "nirbhaya/projects/luxury-rooftop-villa",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865351/nirbhaya/projects/luxury-rooftop-villa.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/modern-duplex-night.jpg": {
+    "key": "/images/projects/modern-duplex-night.jpg",
+    "localPath": "public/images/projects/modern-duplex-night.jpg",
+    "publicId": "nirbhaya/projects/modern-duplex-night",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865353/nirbhaya/projects/modern-duplex-night.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/modern-residence-dusk.jpg": {
+    "key": "/images/projects/modern-residence-dusk.jpg",
+    "localPath": "public/images/projects/modern-residence-dusk.jpg",
+    "publicId": "nirbhaya/projects/modern-residence-dusk",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865354/nirbhaya/projects/modern-residence-dusk.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/resort-courtyard.jpg": {
+    "key": "/images/projects/resort-courtyard.jpg",
+    "localPath": "public/images/projects/resort-courtyard.jpg",
+    "publicId": "nirbhaya/projects/resort-courtyard",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865356/nirbhaya/projects/resort-courtyard.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/stone-timber-residence.jpg": {
+    "key": "/images/projects/stone-timber-residence.jpg",
+    "localPath": "public/images/projects/stone-timber-residence.jpg",
+    "publicId": "nirbhaya/projects/stone-timber-residence",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865357/nirbhaya/projects/stone-timber-residence.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/images/projects/urban-infill-residence.jpg": {
+    "key": "/images/projects/urban-infill-residence.jpg",
+    "localPath": "public/images/projects/urban-infill-residence.jpg",
+    "publicId": "nirbhaya/projects/urban-infill-residence",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865358/nirbhaya/projects/urban-infill-residence.jpg",
+    "width": 1920,
+    "height": 1080,
+    "format": "jpg",
+    "folder": "nirbhaya/projects"
+  },
+  "/brand/logo-dark.png": {
+    "key": "/brand/logo-dark.png",
+    "localPath": "public/brand/logo-dark.png",
+    "publicId": "nirbhaya/brand/logo-dark",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865361/nirbhaya/brand/logo-dark.png",
+    "width": 1672,
+    "height": 941,
+    "format": "png",
+    "folder": "nirbhaya/brand"
+  },
+  "/brand/logo-mark.png": {
+    "key": "/brand/logo-mark.png",
+    "localPath": "public/brand/logo-mark.png",
+    "publicId": "nirbhaya/brand/logo-mark",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865363/nirbhaya/brand/logo-mark.png",
+    "width": 512,
+    "height": 432,
+    "format": "png",
+    "folder": "nirbhaya/brand"
+  },
+  "/brand/logo-transparent.png": {
+    "key": "/brand/logo-transparent.png",
+    "localPath": "public/brand/logo-transparent.png",
+    "publicId": "nirbhaya/brand/logo-transparent",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865367/nirbhaya/brand/logo-transparent.png",
+    "width": 1536,
+    "height": 1024,
+    "format": "png",
+    "folder": "nirbhaya/brand"
+  },
+  "project image/Ankit Dahal.jpeg": {
+    "key": "project image/Ankit Dahal.jpeg",
+    "localPath": "project image/Ankit Dahal.jpeg",
+    "publicId": "nirbhaya/team/ankit-dahal",
+    "secureUrl": "https://res.cloudinary.com/m2ns7bvs/image/upload/v1797865368/nirbhaya/team/ankit-dahal.jpg",
+    "width": 640,
+    "height": 640,
+    "format": "jpg",
+    "folder": "nirbhaya/team"
+  }
+}

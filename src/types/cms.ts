@@ -164,3 +164,52 @@ export interface InquiryPayload {
   timeline: string;
   scopeNotes: string;
 }
+
+export type ServiceOption = Pick<Service, "id" | "index" | "slug" | "title">;
+
+export type ServiceListItem = Pick<
+  Service,
+  | "id"
+  | "index"
+  | "slug"
+  | "title"
+  | "shortTitle"
+  | "summary"
+  | "description"
+  | "iconName"
+  | "featured"
+  | "standards"
+  | "deliverables"
+  | "image"
+>;
+
+export type ProjectSummary = Pick<
+  Project,
+  | "id"
+  | "slug"
+  | "title"
+  | "client"
+  | "location"
+  | "sector"
+  | "year"
+  | "featured"
+  | "scope"
+  | "services"
+  | "summary"
+  | "image"
+>;
+
+export type ArticleSummary = Pick<
+  Article,
+  | "id"
+  | "slug"
+  | "title"
+  | "excerpt"
+  | "category"
+  | "tags"
+  | "publishedAt"
+  | "readingTime"
+  | "authorName"
+  | "cover"
+  | "featured"
+>;

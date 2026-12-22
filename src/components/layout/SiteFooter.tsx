@@ -1,14 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
-import { cacheLife } from "next/cache";
-import { getServices, getSiteSettings } from "@/lib/cms/repository";
+import { cacheLife, cacheTag } from "next/cache";
+import { MediaImage } from "@/components/ui/MediaImage";
+import { getServiceSummaries, getSiteSettings } from "@/lib/cms/repository";
+
+const LOGO_ASSET = {
+  url: "/brand/logo-mark.png",
+  publicId: "nirbhaya/brand/logo-mark",
+  alt: "Nirbhaya Geotech Engineering Company Pvt. Ltd.",
+  width: 512,
+  height: 432,
+};
 
 export async function SiteFooter() {
   "use cache";
   cacheLife("days");
+  cacheTag("site", "services");
+
   const [settings, services] = await Promise.all([
     getSiteSettings(),
-    getServices(),
+    getServiceSummaries(),
   ]);
 
   return (
@@ -18,12 +28,10 @@ export async function SiteFooter() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-4 group">
-              <Image
-                src="/brand/logo-mark.png"
-                alt="Nirbhaya Geotech Engineering Company Pvt. Ltd."
-                width={512}
-                height={432}
+              <MediaImage
+                asset={LOGO_ASSET}
                 sizes="160px"
+                cloudinaryOptions={{ width: 256, crop: "limit" }}
                 className="h-16 w-auto object-contain transition-opacity group-hover:opacity-90"
               />
               <div className="leading-none">

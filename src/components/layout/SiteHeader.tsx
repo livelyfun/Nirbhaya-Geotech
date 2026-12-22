@@ -1,10 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { MediaImage } from "@/components/ui/MediaImage";
+
+const LOGO_ASSET = {
+  url: "/brand/logo-mark.png",
+  publicId: "nirbhaya/brand/logo-mark",
+  alt: "Nirbhaya Geotech Engineering Company Pvt. Ltd.",
+  width: 512,
+  height: 432,
+};
 
 const NAV_ITEMS = [
   { href: "/services", label: "Services" },
@@ -31,13 +39,11 @@ export function SiteHeader() {
           className="flex shrink-0 items-center gap-3.5 group"
           onClick={() => setMobileOpen(false)}
         >
-          <Image
-            src="/brand/logo-mark.png"
-            alt="Nirbhaya Geotech Engineering Company Pvt. Ltd."
-            width={512}
-            height={432}
+          <MediaImage
+            asset={LOGO_ASSET}
             sizes="128px"
-            priority
+            cloudinaryOptions={{ width: 256, crop: "limit" }}
+            loading="eager"
             className="h-14 w-auto object-contain transition-opacity group-hover:opacity-90"
           />
           <div className="flex flex-col leading-none">

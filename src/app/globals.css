@@ -51,3 +51,9 @@ body {
 .hero-subtext-shadow {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
 }
+
+/* Skip layout/paint for off-screen homepage sections without sticky children */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}

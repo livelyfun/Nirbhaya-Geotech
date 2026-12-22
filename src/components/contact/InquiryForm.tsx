@@ -3,10 +3,14 @@
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import type { InquiryPayload, ProjectSector, Service } from "@/types/cms";
+import type {
+  InquiryPayload,
+  ProjectSector,
+  ServiceOption,
+} from "@/types/cms";
 
 interface InquiryFormProps {
-  services: Service[];
+  services: ServiceOption[];
 }
 
 const SECTORS: Array<ProjectSector | "Other"> = [
@@ -59,14 +63,33 @@ export function InquiryForm({ services }: InquiryFormProps) {
     }
 
     setSubmitting(true);
-    // Phase 1 simulation — Phase 2 will POST `form` to /api/inquiries backed by Neon Postgres
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    setSubmitting(false);
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
 
-    const refCode = `NGE-${new Date().getFullYear()}-${String(
-      Math.floor(1000 + Math.random() * 9000)
-    )}`;
-    setSubmittedRef(refCode);
+      const payload = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        referenceCode?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !payload.referenceCode) {
+        setError(
+          payload.error ||
+            "Unable to submit your proposal request. Please verify your details and try again."
+        );
+        return;
+      }
+
+      setSubmittedRef(payload.referenceCode);
+    } catch {
+      setError("Network error while submitting your request. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submittedRef) {
@@ -89,8 +112,12 @@ export function InquiryForm({ services }: InquiryFormProps) {
             <strong className="font-semibold text-[#0A0A0A]">
               {form.siteLocation}
             </strong>{" "}
-            has been prepared for our engineering desk. We respond with a
-            proposed scope, programme and fee within one business day.
+            has been recorded for our engineering desk under reference{" "}
+            <span className="font-mono font-semibold text-[#0A0A0A]">
+              {submittedRef}
+            </span>
+            . We respond with a proposed scope, programme and fee within one
+            business day.
           </p>
         </div>
 
@@ -385,7 +412,7 @@ export function InquiryForm({ services }: InquiryFormProps) {
           {submitting ? (
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Preparing Brief...
+              Submitting Brief...
             </>
           ) : (
             <>

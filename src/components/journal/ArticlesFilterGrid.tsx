@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { formatDate } from "@/lib/formatDate";
-import type { Article, ArticleCategory } from "@/types/cms";
+import type { ArticleCategory, ArticleSummary } from "@/types/cms";
 
 interface ArticlesFilterGridProps {
-  articles: Article[];
+  articles: ArticleSummary[];
   categories: ArticleCategory[];
 }
 
@@ -20,6 +20,8 @@ export function ArticlesFilterGrid({
     "All" | ArticleCategory
   >("All");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(6);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -35,6 +37,11 @@ export function ArticlesFilterGrid({
       return matchesCategory && matchesQuery;
     });
   }, [articles, selectedCategory, query]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = (safePage - 1) * pageSize;
+  const paginated = filtered.slice(startIdx, startIdx + pageSize);
 
   return (
     <div className="space-y-10">
@@ -54,7 +61,10 @@ export function ArticlesFilterGrid({
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => {
+                    setSelectedCategory(category);
+                    setPage(1);
+                  }}
                   className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors ${
                     active
                       ? "border-[#E10600] text-[#0A0A0A]"
@@ -73,7 +83,10 @@ export function ArticlesFilterGrid({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search topics, tags, keywords..."
             aria-label="Search articles"
             className="w-full border-b border-[#C8C8C8] bg-transparent pl-6 pr-2 py-2 text-sm text-[#0A0A0A] placeholder:text-[#666666] focus:outline-none focus:border-[#0A0A0A]"
@@ -81,25 +94,51 @@ export function ArticlesFilterGrid({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-[#666666]">
+      <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#666666]">
         <span>
-          Showing {filtered.length} of {articles.length} articles
+          {filtered.length === 0
+            ? "Showing 0 of 0 articles"
+            : `Showing ${startIdx + 1}–${Math.min(
+                startIdx + pageSize,
+                filtered.length
+              )} of ${filtered.length} articles`}
         </span>
-        {selectedCategory !== "All" || query ? (
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedCategory("All");
-              setQuery("");
-            }}
-            className="text-[#CC0000] font-semibold hover:underline"
-          >
-            Reset filters
-          </button>
-        ) : null}
+
+        <div className="flex items-center gap-4">
+          {selectedCategory !== "All" || query ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory("All");
+                setQuery("");
+                setPage(1);
+              }}
+              className="text-[#CC0000] font-semibold hover:underline"
+            >
+              Reset filters
+            </button>
+          ) : null}
+
+          <label className="inline-flex items-center gap-2 text-xs text-[#666666]">
+            <span>Per page</span>
+            <select
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setPage(1);
+              }}
+              aria-label="Articles per page"
+              className="border border-[#C8C8C8] bg-white px-2 py-1 text-xs font-medium text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none"
+            >
+              <option value={3}>3</option>
+              <option value={6}>6</option>
+              <option value={9}>9</option>
+            </select>
+          </label>
+        </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {paginated.length === 0 ? (
         <div className="border-y border-[#E0E0E0] py-14 text-center">
           <p className="font-sans text-xl font-semibold text-[#0A0A0A]">
             No articles match the current filter.
@@ -110,7 +149,7 @@ export function ArticlesFilterGrid({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          {filtered.map((article) => (
+          {paginated.map((article) => (
             <article key={article.id} className="group flex flex-col">
               <Link
                 href={`/journal/${article.slug}`}
@@ -164,6 +203,55 @@ export function ArticlesFilterGrid({
           ))}
         </div>
       )}
+
+      {filtered.length > 0 ? (
+        <nav
+          aria-label="Journal pagination"
+          className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E0E0E0] pt-6"
+        >
+          <p className="font-mono text-xs text-[#666666]">
+            Page {safePage} of {totalPages}
+          </p>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={safePage <= 1}
+              className="inline-flex items-center gap-1 border border-[#C8C8C8] px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              Prev
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+              <button
+                key={num}
+                type="button"
+                onClick={() => setPage(num)}
+                aria-current={num === safePage ? "page" : undefined}
+                className={`min-w-[2.25rem] border px-2.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                  num === safePage
+                    ? "border-[#E10600] bg-[#E10600] text-white"
+                    : "border-[#C8C8C8] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]"
+                }`}
+              >
+                {num}
+              </button>
+            ))}
+
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={safePage >= totalPages}
+              className="inline-flex items-center gap-1 border border-[#C8C8C8] px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            >
+              Next
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </nav>
+      ) : null}
     </div>
   );
 }
