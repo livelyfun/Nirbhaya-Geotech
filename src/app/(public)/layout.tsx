@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { getSiteSettings } from "@/lib/cms/repository";
 import { buildSiteGraphJsonLd, serializeJsonLd } from "@/lib/seo";
 
@@ -38,6 +39,7 @@ export default function PublicLayout({
       </Suspense>
       <main className="flex-1">{children}</main>
       <SiteFooter />
+      <WhatsAppFloat />
     </>
   );
 }

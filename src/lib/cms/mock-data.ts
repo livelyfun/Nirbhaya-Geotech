@@ -20,6 +20,7 @@ export const SITE_SETTINGS: SiteSettings = {
     country: "Nepal",
   },
   contact: {
+    phonePrimary: "+977-9852667899",
     email: "nirbhaya.geotech@gmail.com",
     officeHours: "Sun – Fri: 09:00 AM – 06:00 PM NPT",
   },
