@@ -57,7 +57,7 @@ export default function CmsInternalPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#F3F3F3] text-xs font-mono text-[#666666]">
+        <div className="min-h-screen flex items-center justify-center bg-transparent text-xs font-mono text-[var(--neu-muted)]">
           Loading Nirbhaya Studio CMS...
         </div>
       }

@@ -1,0 +1,312 @@
+/* Isolated Soft UI / Neumorphic theme for the (cms) route group only.
+ * Never imported by public routes so public bundle size & performance are untouched.
+ */
+
+.cms-neu-root {
+  --neu-bg: #ecece8;
+  --neu-surface: #efeeea;
+  --neu-surface-alt: #f4f3ef;
+  --neu-inset-bg: #e8e7e2;
+  --neu-border: rgba(255, 255, 255, 0.72);
+  --neu-rule: rgba(154, 152, 144, 0.24);
+  --neu-ink: #1f1f1d;
+  --neu-body: #474640;
+  --neu-muted: #7a7972;
+  --neu-accent: #e05a47;
+  --neu-accent-hover: #cc4a37;
+  --neu-accent-soft: rgba(224, 90, 71, 0.12);
+  --neu-danger-bg: rgba(224, 90, 71, 0.1);
+  --neu-danger-text: #b83a28;
+  --neu-shadow-out: 14px 14px 30px rgba(174, 172, 164, 0.48), -12px -12px 26px rgba(255, 255, 255, 0.92);
+  --neu-shadow-sm: 6px 6px 14px rgba(174, 172, 164, 0.42), -5px -5px 12px rgba(255, 255, 255, 0.9);
+  --neu-shadow-in: inset 6px 6px 12px rgba(174, 172, 164, 0.44), inset -6px -6px 12px rgba(255, 255, 255, 0.94);
+  --neu-shadow-in-sm: inset 3px 3px 7px rgba(174, 172, 164, 0.42), inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+  --neu-shadow-dial: 10px 10px 24px rgba(174, 172, 164, 0.45), -10px -10px 22px rgba(255, 255, 255, 0.95);
+  --neu-shadow-accent: 6px 6px 16px rgba(224, 90, 71, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.85);
+  background-color: var(--neu-bg);
+  color: var(--neu-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cms-neu-root[data-cms-theme="dark"] {
+  --neu-bg: #1d1d1b;
+  --neu-surface: #232321;
+  --neu-surface-alt: #282825;
+  --neu-inset-bg: #1a1a18;
+  --neu-border: rgba(255, 255, 255, 0.05);
+  --neu-rule: rgba(255, 255, 255, 0.08);
+  --neu-ink: #f2f1ec;
+  --neu-body: #c9c7bf;
+  --neu-muted: #8f8d85;
+  --neu-accent: #e5634f;
+  --neu-accent-hover: #d4523e;
+  --neu-accent-soft: rgba(229, 99, 79, 0.16);
+  --neu-danger-bg: rgba(229, 99, 79, 0.14);
+  --neu-danger-text: #ff9c8c;
+  --neu-shadow-out: 14px 14px 30px rgba(10, 10, 9, 0.68), -10px -10px 24px rgba(46, 46, 43, 0.55);
+  --neu-shadow-sm: 6px 6px 14px rgba(10, 10, 9, 0.62), -5px -5px 12px rgba(46, 46, 43, 0.52);
+  --neu-shadow-in: inset 6px 6px 12px rgba(10, 10, 9, 0.68), inset -5px -5px 10px rgba(48, 48, 44, 0.48);
+  --neu-shadow-in-sm: inset 3px 3px 7px rgba(10, 10, 9, 0.64), inset -3px -3px 7px rgba(48, 48, 44, 0.44);
+  --neu-shadow-dial: 10px 10px 24px rgba(10, 10, 9, 0.68), -8px -8px 20px rgba(48, 48, 44, 0.52);
+  --neu-shadow-accent: 6px 6px 18px rgba(10, 10, 9, 0.65), -3px -3px 10px rgba(229, 99, 79, 0.22);
+}
+
+/* Tactile Surface Primitives */
+.cms-neu-root .neu-surface {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-out);
+}
+
+.cms-neu-root .neu-surface-sm {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-sm);
+}
+
+.cms-neu-root .neu-inset {
+  background-color: var(--neu-inset-bg);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-in);
+}
+
+.cms-neu-root .neu-inset-sm {
+  background-color: var(--neu-inset-bg);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-in-sm);
+}
+
+.cms-neu-root .neu-inset-pill {
+  background-color: var(--neu-inset-bg);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-in);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cms-neu-root .neu-inset-pill:focus-within {
+  border-color: rgba(224, 90, 71, 0.45);
+}
+
+.cms-neu-root .neu-btn {
+  background-color: var(--neu-surface);
+  color: var(--neu-ink);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-sm);
+  transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.cms-neu-root .neu-btn:hover:not(:disabled) {
+  background-color: var(--neu-surface-alt);
+}
+
+.cms-neu-root .neu-btn:active:not(:disabled) {
+  box-shadow: var(--neu-shadow-in-sm);
+  transform: scale(0.985);
+}
+
+.cms-neu-root .neu-btn-accent {
+  background-color: var(--neu-accent);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--neu-shadow-accent);
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.cms-neu-root .neu-btn-accent:hover:not(:disabled) {
+  background-color: var(--neu-accent-hover);
+}
+
+.cms-neu-root .neu-btn-accent:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.cms-neu-root .neu-btn-circle {
+  background-color: var(--neu-surface);
+  color: var(--neu-ink);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-dial);
+  transition: transform 0.14s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.cms-neu-root .neu-btn-circle:hover:not(:disabled) {
+  background-color: var(--neu-surface-alt);
+  color: var(--neu-accent);
+}
+
+.cms-neu-root .neu-btn-circle:active:not(:disabled) {
+  box-shadow: var(--neu-shadow-in);
+  transform: scale(0.96);
+}
+
+.cms-neu-root .neu-dial-outer {
+  background-color: var(--neu-bg);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-in);
+}
+
+.cms-neu-root .neu-dial-inner {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow: var(--neu-shadow-dial);
+}
+
+.cms-neu-root .neu-header {
+  background-color: var(--neu-bg);
+  border-bottom: 1px solid var(--neu-rule);
+  box-shadow: 0 8px 20px rgba(174, 172, 164, 0.22);
+}
+
+.cms-neu-root[data-cms-theme="dark"] .neu-header {
+  box-shadow: 0 8px 20px rgba(10, 10, 9, 0.5);
+}
+
+@keyframes cms-arc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cms-neu-root .neu-arc-spin {
+  transform-origin: center;
+  animation: cms-arc-spin 1.15s linear infinite;
+}
+
+/* Scoped workspace theming so all 8 lazy-loaded CRUD panels automatically adopt
+ * Soft UI surfaces, recessed inputs, coral pills, and Light/Dark contrast without
+ * modifying panel business logic or adding JS bundle weight.
+ */
+.cms-neu-root .cms-neu-workspace > div > .bg-white,
+.cms-neu-root .cms-neu-workspace > form > .bg-white,
+.cms-neu-root .cms-neu-workspace .bg-white.border {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  border-radius: 24px;
+  box-shadow: var(--neu-shadow-out);
+  color: var(--neu-ink);
+}
+
+.cms-neu-root .cms-neu-workspace .bg-white.border.p-4,
+.cms-neu-root .cms-neu-workspace .bg-white.border.p-5 {
+  box-shadow: var(--neu-shadow-sm);
+}
+
+.cms-neu-root .cms-neu-workspace .bg-\[\#FAFAFA\],
+.cms-neu-root .cms-neu-workspace .bg-\[\#F3F3F3\] {
+  background-color: var(--neu-inset-bg);
+  border-color: var(--neu-rule);
+  border-radius: 16px;
+}
+
+.cms-neu-root .cms-neu-workspace .bg-\[\#E8E8E8\] {
+  background-color: var(--neu-inset-bg);
+  border-color: var(--neu-rule);
+}
+
+.cms-neu-root .cms-neu-workspace .border-\[\#E0E0E0\],
+.cms-neu-root .cms-neu-workspace .border-\[\#C8C8C8\],
+.cms-neu-root .cms-neu-workspace .divide-\[\#E0E0E0\] > :not(:first-child) {
+  border-color: var(--neu-rule);
+}
+
+.cms-neu-root .cms-neu-workspace .border-t-2.border-t-\[\#0A0A0A\] {
+  border-top: 1px solid var(--neu-border);
+}
+
+.cms-neu-root .cms-neu-workspace .text-\[\#0A0A0A\] {
+  color: var(--neu-ink);
+}
+
+.cms-neu-root .cms-neu-workspace .text-\[\#383838\] {
+  color: var(--neu-body);
+}
+
+.cms-neu-root .cms-neu-workspace .text-\[\#666666\] {
+  color: var(--neu-muted);
+}
+
+.cms-neu-root .cms-neu-workspace .text-\[\#CC0000\],
+.cms-neu-root .cms-neu-workspace .text-\[\#E10600\] {
+  color: var(--neu-accent);
+}
+
+.cms-neu-root .cms-neu-workspace .bg-\[\#E10600\] {
+  background-color: var(--neu-accent);
+  border-color: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  box-shadow: var(--neu-shadow-accent);
+  color: #ffffff;
+}
+
+.cms-neu-root .cms-neu-workspace .bg-\[\#E10600\]:hover,
+.cms-neu-root .cms-neu-workspace .hover\:bg-\[\#B80400\]:hover {
+  background-color: var(--neu-accent-hover);
+}
+
+.cms-neu-root .cms-neu-workspace .bg-\[\#E10600\]\/10 {
+  background-color: var(--neu-accent-soft);
+}
+
+.cms-neu-root .cms-neu-workspace .bg-\[\#0A0A0A\] {
+  background-color: var(--neu-ink);
+  color: var(--neu-bg);
+  border-radius: 9999px;
+}
+
+.cms-neu-root .cms-neu-workspace button:not(.bg-\[\#E10600\]):not(.neu-btn-accent).border {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  border-radius: 9999px;
+  box-shadow: var(--neu-shadow-sm);
+  color: var(--neu-ink);
+}
+
+.cms-neu-root .cms-neu-workspace button:not(.bg-\[\#E10600\]):not(.neu-btn-accent).border:active:not(:disabled) {
+  box-shadow: var(--neu-shadow-in-sm);
+}
+
+/* Recessed Soft UI inputs across every panel */
+.cms-neu-root .cms-neu-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.sr-only),
+.cms-neu-root .cms-neu-workspace select,
+.cms-neu-root .cms-neu-workspace textarea {
+  background-color: var(--neu-inset-bg);
+  color: var(--neu-ink);
+  border: 1px solid var(--neu-border);
+  border-radius: 14px;
+  box-shadow: var(--neu-shadow-in-sm);
+  caret-color: var(--neu-accent);
+}
+
+.cms-neu-root .cms-neu-workspace input::placeholder,
+.cms-neu-root .cms-neu-workspace textarea::placeholder {
+  color: var(--neu-muted);
+}
+
+.cms-neu-root .cms-neu-workspace input:not([type="checkbox"]):not([type="radio"]):focus,
+.cms-neu-root .cms-neu-workspace select:focus,
+.cms-neu-root .cms-neu-workspace textarea:focus {
+  outline: none;
+  border-color: rgba(224, 90, 71, 0.55);
+}
+
+/* Keep explicit Soft UI modal overlays softly rounded */
+.cms-neu-root .cms-neu-workspace .fixed.inset-0 > .bg-white {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  border-radius: 28px;
+  box-shadow: var(--neu-shadow-out);
+}
+
+.cms-neu-root .cms-neu-workspace .bg-red-50 {
+  background-color: var(--neu-danger-bg);
+  border-color: rgba(224, 90, 71, 0.35);
+  border-radius: 16px;
+  color: var(--neu-danger-text);
+}
+
+.cms-neu-root .cms-neu-workspace .text-\[\#B80400\] {
+  color: var(--neu-danger-text);
+}
+
+.cms-neu-root .cms-neu-workspace tr:hover td {
+  background-color: rgba(154, 152, 144, 0.06);
+}

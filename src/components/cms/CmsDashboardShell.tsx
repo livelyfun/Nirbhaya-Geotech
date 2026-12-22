@@ -19,12 +19,13 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
+import { CmsThemeToggle } from "./CmsThemeToggle";
 import { OverviewPanel } from "./OverviewPanel";
 import type { CmsTabId } from "./types";
 
 function PanelLoading() {
   return (
-    <div className="bg-white border border-[#E0E0E0] p-8 text-xs font-mono text-[#666666]">
+    <div className="rounded-[24px] neu-surface p-8 text-xs font-mono text-[var(--neu-muted)]">
       Loading module...
     </div>
   );
@@ -121,18 +122,16 @@ export function CmsDashboardShell({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F3F3]">
-      <div className="h-[2px] w-full bg-[#E10600]" aria-hidden="true" />
-
-      {/* Top Studio Bar */}
-      <header className="sticky top-0 z-40 bg-[#0A0A0A] text-white border-b border-[#262626]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+    <div className="min-h-screen flex flex-col">
+      {/* Top Soft UI Studio Bar */}
+      <header className="sticky top-0 z-40 neu-header">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle CMS navigation"
-              className="lg:hidden inline-flex items-center justify-center h-9 w-9 border border-[#262626] bg-[#121212]"
+              className="lg:hidden neu-btn inline-flex items-center justify-center h-10 w-10 rounded-full shrink-0"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" />
@@ -141,54 +140,75 @@ export function CmsDashboardShell({
               )}
             </button>
 
-            <div>
-              <p className="font-display text-sm sm:text-base font-semibold tracking-[0.06em]">
-                NIRBHAYA GEOTECH · CMS
-              </p>
-              <p className="font-mono text-[10px] text-[#8E8E8E]">
-                Route: {adminPath} · User: {username}
-              </p>
+            <div className="flex items-center gap-3 min-w-0">
+              <span
+                className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full neu-dial-inner"
+                aria-hidden="true"
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--neu-accent)]" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-display text-sm sm:text-base font-semibold tracking-[0.06em] text-[var(--neu-ink)] truncate">
+                  NIRBHAYA GEOTECH · CMS
+                </p>
+                <p className="font-mono text-[10px] text-[var(--neu-muted)] truncate">
+                  {adminPath} · {username}
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <CmsThemeToggle />
+
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 border border-[#262626] bg-[#141414] hover:border-white/40 px-3 py-1.5 text-xs font-semibold text-[#D1D1D1] hover:text-white transition-colors"
+              className="neu-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[var(--neu-body)] hover:text-[var(--neu-ink)]"
             >
-              <span>View Live Site</span>
+              <span className="hidden sm:inline">View Live Site</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 border border-[#262626] hover:border-[#E10600] px-3 py-1.5 text-xs font-semibold text-[#D1D1D1] hover:text-white transition-colors"
+              className="neu-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[var(--neu-body)] hover:text-[var(--neu-ink)]"
             >
-              <LogOut className="h-3.5 w-3.5 text-[#E10600]" />
+              <LogOut className="h-3.5 w-3.5 text-[var(--neu-accent)]" />
               <span className="hidden sm:inline">Sign Out</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Toast Feedback */}
+      {/* Soft Floating Toast Feedback */}
       {toast ? (
         <div
           role="status"
-          className={`fixed bottom-5 right-5 z-50 border px-4 py-3 text-xs font-semibold shadow-lg ${
-            toast.type === "error"
-              ? "border-[#E10600] bg-red-50 text-[#B80400]"
-              : "border-[#0A0A0A] bg-[#0A0A0A] text-white"
-          }`}
+          className="fixed bottom-5 right-5 z-50 rounded-2xl neu-surface px-4 py-3 text-xs font-semibold flex items-center gap-2.5"
+          style={{
+            color:
+              toast.type === "error"
+                ? "var(--neu-danger-text)"
+                : "var(--neu-ink)",
+            borderColor:
+              toast.type === "error"
+                ? "rgba(224, 90, 71, 0.45)"
+                : "var(--neu-border)",
+          }}
         >
-          {toast.message}
+          <span
+            className="h-2 w-2 rounded-full shrink-0"
+            style={{ backgroundColor: "var(--neu-accent)" }}
+            aria-hidden="true"
+          />
+          <span>{toast.message}</span>
         </div>
       ) : null}
 
-      <div className="flex-1 mx-auto w-full max-w-[1440px] px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Sidebar Navigation */}
+      <div className="flex-1 mx-auto w-full max-w-[1440px] px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
+        {/* Floating Soft UI Sidebar Navigation */}
         <aside
           className={`lg:col-span-3 xl:col-span-2 ${
             mobileMenuOpen ? "block" : "hidden lg:block"
@@ -196,7 +216,7 @@ export function CmsDashboardShell({
         >
           <nav
             aria-label="CMS modules"
-            className="bg-white border border-[#E0E0E0] divide-y divide-[#E0E0E0] sticky top-22"
+            className="rounded-[24px] neu-surface p-2.5 space-y-1.5 sticky top-24"
           >
             {NAV_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -207,18 +227,28 @@ export function CmsDashboardShell({
                   type="button"
                   onClick={() => selectTab(tab.id)}
                   aria-current={active ? "page" : undefined}
-                  className={`w-full flex items-center gap-3 px-4 py-3 text-left text-xs font-semibold transition-colors ${
+                  className={`w-full flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all ${
                     active
-                      ? "bg-[#0A0A0A] text-white border-l-4 border-l-[#E10600]"
-                      : "text-[#383838] hover:bg-[#F3F3F3] hover:text-[#0A0A0A]"
+                      ? "neu-inset-sm text-[var(--neu-ink)]"
+                      : "text-[var(--neu-body)] hover:text-[var(--neu-ink)] hover:bg-[var(--neu-surface-alt)]/70"
                   }`}
                 >
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${
-                      active ? "text-[#E10600]" : "text-[#666666]"
-                    }`}
-                  />
-                  <span>{tab.label}</span>
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        active
+                          ? "text-[var(--neu-accent)]"
+                          : "text-[var(--neu-muted)]"
+                      }`}
+                    />
+                    <span className="truncate">{tab.label}</span>
+                  </span>
+                  {active ? (
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-[var(--neu-accent)] shrink-0"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </button>
               );
             })}
@@ -226,7 +256,7 @@ export function CmsDashboardShell({
         </aside>
 
         {/* Active Module Workspace */}
-        <main className="lg:col-span-9 xl:col-span-10 min-w-0">
+        <main className="cms-neu-workspace lg:col-span-9 xl:col-span-10 min-w-0">
           {activeTab === "overview" && (
             <OverviewPanel adminPath={adminPath} onNavigate={selectTab} />
           )}

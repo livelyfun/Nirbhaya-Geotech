@@ -80,18 +80,18 @@ export function ImagePickerField({
   };
 
   return (
-    <div className="border border-[#E0E0E0] bg-[#FAFAFA] p-4 space-y-3">
+    <div className="rounded-2xl neu-inset-sm p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0A0A0A]">
+        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--neu-ink)]">
           {label}
         </span>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#0A0A0A] bg-white px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">
+          <label className="neu-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold">
             {uploading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--neu-accent)]" />
             ) : (
-              <Upload className="h-3.5 w-3.5" />
+              <Upload className="h-3.5 w-3.5 text-[var(--neu-accent)]" />
             )}
             <span>{uploading ? "Uploading..." : "Upload to Cloudinary"}</span>
             <input
@@ -106,7 +106,7 @@ export function ImagePickerField({
           <button
             type="button"
             onClick={openLibrary}
-            className="inline-flex items-center gap-1.5 border border-[#C8C8C8] bg-white px-3 py-1.5 text-xs font-semibold text-[#383838] hover:border-[#0A0A0A]"
+            className="neu-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
           >
             <FolderOpen className="h-3.5 w-3.5" />
             Choose from Library
@@ -115,11 +115,11 @@ export function ImagePickerField({
       </div>
 
       {uploadError ? (
-        <p className="text-xs text-[#CC0000]">{uploadError}</p>
+        <p className="text-xs text-[var(--neu-danger-text)]">{uploadError}</p>
       ) : null}
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
-        <div className="sm:col-span-4 aspect-[16/10] bg-[#E8E8E8] border border-[#E0E0E0] overflow-hidden flex items-center justify-center">
+        <div className="sm:col-span-4 aspect-[16/10] rounded-xl neu-inset overflow-hidden flex items-center justify-center">
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -128,7 +128,9 @@ export function ImagePickerField({
               className="h-full w-full object-cover"
             />
           ) : (
-            <span className="text-[11px] text-[#666666]">No image selected</span>
+            <span className="text-[11px] text-[var(--neu-muted)]">
+              No image selected
+            </span>
           )}
         </div>
 
@@ -182,16 +184,16 @@ export function ImagePickerField({
       </div>
 
       {libraryOpen ? (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#0A0A0A] max-w-3xl w-full max-h-[80vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-[#E0E0E0] px-5 py-3.5">
-              <h4 className="font-sans text-sm font-semibold text-[#0A0A0A]">
+        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+          <div className="rounded-[28px] neu-surface max-w-3xl w-full max-h-[80vh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[var(--neu-rule)] px-6 py-4">
+              <h4 className="font-sans text-sm font-semibold text-[var(--neu-ink)]">
                 Select Media Asset from Cloudinary Library
               </h4>
               <button
                 type="button"
                 onClick={() => setLibraryOpen(false)}
-                className="p-1 text-[#666666] hover:text-[#0A0A0A]"
+                className="neu-btn flex h-8 w-8 items-center justify-center rounded-full text-[var(--neu-muted)] hover:text-[var(--neu-ink)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -199,9 +201,11 @@ export function ImagePickerField({
 
             <div className="p-5 overflow-y-auto flex-1">
               {loadingLib ? (
-                <p className="text-xs text-[#666666]">Loading media assets...</p>
+                <p className="text-xs text-[var(--neu-muted)]">
+                  Loading media assets...
+                </p>
               ) : libraryItems.length === 0 ? (
-                <p className="text-xs text-[#666666]">
+                <p className="text-xs text-[var(--neu-muted)]">
                   No media assets uploaded yet.
                 </p>
               ) : (
@@ -220,9 +224,9 @@ export function ImagePickerField({
                         });
                         setLibraryOpen(false);
                       }}
-                      className="group text-left border border-[#E0E0E0] hover:border-[#E10600] bg-white overflow-hidden"
+                      className="group text-left rounded-2xl neu-surface-sm overflow-hidden transition-transform hover:-translate-y-0.5"
                     >
-                      <div className="aspect-[16/10] bg-[#F3F3F3] overflow-hidden">
+                      <div className="aspect-[16/10] bg-[var(--neu-inset-bg)] overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.url}
@@ -230,11 +234,11 @@ export function ImagePickerField({
                           className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                         />
                       </div>
-                      <div className="p-2">
-                        <p className="truncate font-mono text-[10px] text-[#0A0A0A]">
+                      <div className="p-2.5">
+                        <p className="truncate font-mono text-[10px] text-[var(--neu-ink)]">
                           {item.publicId}
                         </p>
-                        <p className="truncate text-[10px] text-[#666666]">
+                        <p className="truncate text-[10px] text-[var(--neu-muted)]">
                           {item.width}×{item.height}
                         </p>
                       </div>
