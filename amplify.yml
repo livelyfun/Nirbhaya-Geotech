@@ -6,14 +6,16 @@ frontend:
         - if command -v nvm >/dev/null 2>&1; then nvm install 22 && nvm use 22; else echo "nvm not found - using default Node"; fi
         - node --version && npm --version
         - npm install -g pnpm@12.6.0
-        - printf 'node-linker=hoisted\n' > .npmrc
-        - rm -rf node_modules
-        - pnpm install --frozen-lockfile
+        - rm -rf node_modules .npmrc
+        - pnpm install --frozen-lockfile --node-linker hoisted
+        - test -d node_modules/pg-types && test ! -d node_modules/.pnpm
     build:
       commands:
+        - if command -v nvm >/dev/null 2>&1; then nvm use 22; fi
         - export NEXT_TELEMETRY_DISABLED=1
         - env | grep -E '^(NIRBHAYA_AWS_|NEXT_PUBLIC_|ADMIN_)' > .env.production || true
         - pnpm run build
+        - ls -la .next/node_modules || true
   artifacts:
     baseDirectory: .next
     files:
