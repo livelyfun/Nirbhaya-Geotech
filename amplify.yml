@@ -14,8 +14,8 @@ frontend:
         - if command -v nvm >/dev/null 2>&1; then nvm use 22; fi
         - export NEXT_TELEMETRY_DISABLED=1
         - env | grep -E '^(NIRBHAYA_AWS_|NEXT_PUBLIC_|ADMIN_)' > .env.production || true
-        - pnpm run build
-        - ls -la .next/node_modules || true
+        - ./node_modules/.bin/next build
+        - test -d node_modules/pg-types && ls -la .next/node_modules || true
   artifacts:
     baseDirectory: .next
     files:
