@@ -89,9 +89,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    apple: "/brand/logo-mark.png",
-  },
 };
 
 export default function RootLayout({
