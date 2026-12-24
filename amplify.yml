@@ -8,7 +8,7 @@ frontend:
         - npm install -g pnpm@12.6.0
         - rm -rf node_modules .npmrc
         - pnpm install --frozen-lockfile --node-linker hoisted
-        - test -d node_modules/pg-types && test ! -d node_modules/.pnpm
+        - test -d node_modules/pg-types && node -e "require('pg'); require('pg-types'); console.log('pg hoisted OK')"
     build:
       commands:
         - if command -v nvm >/dev/null 2>&1; then nvm use 22; fi
