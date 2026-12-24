@@ -99,9 +99,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) {
-    preconnect("https://res.cloudinary.com", { crossOrigin: "anonymous" });
-    prefetchDNS("https://res.cloudinary.com");
+  const mediaCdnUrl = process.env.NEXT_PUBLIC_AWS_MEDIA_CDN_URL;
+  if (mediaCdnUrl) {
+    preconnect(mediaCdnUrl, { crossOrigin: "anonymous" });
+    prefetchDNS(mediaCdnUrl);
   }
 
   return (

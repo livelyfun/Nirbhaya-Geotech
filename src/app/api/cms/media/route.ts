@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireCmsSession } from "@/lib/auth";
+import { deleteImageFromS3 } from "@/lib/aws-media";
 import { getSql } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
@@ -83,6 +84,18 @@ export async function DELETE(req: NextRequest) {
   }
 
   const sql = getSql();
+  const rows = (await sql`
+    SELECT cloudinary_public_id FROM media_assets WHERE id = ${id} LIMIT 1
+  `) as Array<{ cloudinary_public_id?: string }>;
   await sql`DELETE FROM media_assets WHERE id = ${id}`;
+
+  const s3Key = rows[0]?.cloudinary_public_id;
+  if (s3Key && s3Key.startsWith("nirbhaya/")) {
+    try {
+      await deleteImageFromS3(s3Key);
+    } catch (err) {
+      console.warn("Best-effort S3 delete failed:", s3Key, err);
+    }
+  }
   return NextResponse.json({ ok: true });
 }

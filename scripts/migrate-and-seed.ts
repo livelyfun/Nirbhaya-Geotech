@@ -1,9 +1,8 @@
 import "dotenv/config";
 import crypto from "node:crypto";
-import dns from "node:dns";
 import fs from "node:fs";
 import path from "node:path";
-import { neon } from "@neondatabase/serverless";
+import { getSql } from "../src/lib/db";
 import { ARTICLES } from "../src/lib/cms/articles";
 import {
   PROCESS_STEPS,
@@ -13,13 +12,11 @@ import {
   TEAM_MEMBERS,
 } from "../src/lib/cms/mock-data";
 import type { ArticleBlock, MediaAsset } from "../src/types/cms";
-import type { CloudinaryManifest } from "./upload-assets";
-
-dns.setDefaultResultOrder("ipv4first");
+import type { MediaManifest } from "./upload-assets";
 
 const ROOT = process.cwd();
 const SCHEMA_PATH = path.join(ROOT, "db", "schema.sql");
-const MANIFEST_PATH = path.join(ROOT, "scripts", "cloudinary-manifest.json");
+const MANIFEST_PATH = path.join(ROOT, "scripts", "media-manifest.json");
 
 function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
@@ -27,22 +24,23 @@ function hashPassword(password: string): string {
   return `scrypt:${salt}:${derived}`;
 }
 
-function loadManifest(): CloudinaryManifest {
+function loadManifest(): MediaManifest {
   if (!fs.existsSync(MANIFEST_PATH)) {
     return {};
   }
   try {
-    return JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8")) as CloudinaryManifest;
+    return JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8")) as MediaManifest;
   } catch {
     return {};
   }
 }
 
-function enrichAsset(asset: MediaAsset, manifest: CloudinaryManifest): MediaAsset {
+function enrichAsset(asset: MediaAsset, manifest: MediaManifest): MediaAsset {
   const hit = manifest[asset.url];
   if (!hit) return asset;
   return {
     ...asset,
+    url: hit.secureUrl,
     publicId: hit.publicId,
     width: hit.width || asset.width,
     height: hit.height || asset.height,
@@ -51,7 +49,7 @@ function enrichAsset(asset: MediaAsset, manifest: CloudinaryManifest): MediaAsse
 
 function enrichArticleBody(
   body: ArticleBlock[],
-  manifest: CloudinaryManifest
+  manifest: MediaManifest
 ): ArticleBlock[] {
   return body.map((block) => {
     if (block.type === "figure") {
@@ -64,36 +62,15 @@ function enrichArticleBody(
   });
 }
 
-function splitSqlStatements(sqlText: string): string[] {
-  return sqlText
-    .split(/;\s*(?:\r?\n|$)/)
-    .map((chunk) =>
-      chunk
-        .split(/\r?\n/)
-        .filter((line) => !line.trim().startsWith("--"))
-        .join("\n")
-        .trim()
-    )
-    .filter(Boolean);
-}
-
 async function main() {
-  const dbUrl = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
-  if (!dbUrl) {
-    throw new Error("DATABASE_URL_UNPOOLED / DATABASE_URL not set in .env");
-  }
-
-  const sql = neon(dbUrl);
+  const sql = getSql();
   const schemaSql = fs.readFileSync(SCHEMA_PATH, "utf8");
-  const statements = splitSqlStatements(schemaSql);
 
-  console.log(`Applying schema (${statements.length} statements)...`);
-  for (const stmt of statements) {
-    await sql.query(stmt);
-  }
+  console.log("Applying schema...");
+  await sql.query(schemaSql);
 
   const manifest = loadManifest();
-  console.log(`Loaded Cloudinary manifest (${Object.keys(manifest).length} entries).`);
+  console.log(`Loaded media manifest (${Object.keys(manifest).length} entries).`);
 
   // 1. Site settings
   await sql`

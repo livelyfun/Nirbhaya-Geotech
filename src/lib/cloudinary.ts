@@ -13,29 +13,53 @@ const CLOUDINARY_UPLOAD_RE =
 const CLOUDINARY_TRANSFORM_SEGMENT_RE =
   /^(?:[a-z]{1,2}_[^/,]+(?:,[a-z]{1,2}_[^/,]+)*)$/;
 
+const IMAGE_EXT_RE = /\.(png|jpe?g|webp|avif|gif|svg)$/i;
+
 export function isCloudinaryUrl(url: string): boolean {
   return CLOUDINARY_UPLOAD_RE.test(url);
 }
 
+function getAwsCdnBase(): string {
+  return (process.env.NEXT_PUBLIC_AWS_MEDIA_CDN_URL || "").replace(/\/+$/, "");
+}
+
+function resolveAwsCdnFromAsset(asset: MediaAsset): string | null {
+  const cdnBase = getAwsCdnBase();
+  if (!cdnBase || !asset.publicId) return null;
+
+  let cleanId = asset.publicId.replace(/^\/+/, "");
+  if (!IMAGE_EXT_RE.test(cleanId)) {
+    const urlPath = (asset.url || "").split("?")[0];
+    const match = urlPath.match(IMAGE_EXT_RE);
+    const ext = match ? match[0].toLowerCase() : ".jpg";
+    cleanId = `${cleanId}${ext === ".jpeg" ? ".jpg" : ext}`;
+  }
+  return `${cdnBase}/${cleanId}`;
+}
+
 /**
- * Returns the base Cloudinary asset URL (without baked-in width transforms) when
- * configured, or the local `/public` URL fallback.
+ * Returns the base media asset URL preferring AWS CloudFront CDN URLs
+ * (`NEXT_PUBLIC_AWS_MEDIA_CDN_URL`), or the direct HTTPS URL / local `/public` fallback.
  */
 export function getBaseMediaUrl(asset: MediaAsset): string {
-  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+  if (
+    asset.url &&
+    /^https:\/\//i.test(asset.url) &&
+    !isCloudinaryUrl(asset.url)
+  ) {
+    return asset.url;
+  }
 
-  if (cloudName && asset.publicId) {
-    const cleanId = asset.publicId.replace(/^\/+/, "");
-    return `https://res.cloudinary.com/${cloudName}/image/upload/${cleanId}`;
+  const cdnUrl = resolveAwsCdnFromAsset(asset);
+  if (cdnUrl) {
+    return cdnUrl;
   }
 
   return asset.url;
 }
 
 /**
- * Builds a responsive Cloudinary delivery URL for `next/image`'s custom loader.
- * Strips any existing leading transformation segment (leaving version segments intact)
- * and caps the requested width at `options.width` when provided.
+ * Kept for backward compatibility with legacy Cloudinary URLs if ever encountered.
  */
 export function buildCloudinaryLoaderUrl(
   src: string,
@@ -73,29 +97,12 @@ export function buildCloudinaryLoaderUrl(
 }
 
 /**
- * Resolves an asset URL for Phase 1 local `/public` assets and Phase 2 Cloudinary assets.
- * When `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` is configured and `asset.publicId` is present,
- * this automatically emits an optimized Cloudinary delivery URL with f_auto & q_auto.
+ * Resolves a media asset URL to AWS CloudFront CDN (or direct URL / local `/public` fallback).
  */
 export function getMediaUrl(
   asset: MediaAsset,
-  options: CloudinaryTransformOptions = {}
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _options: CloudinaryTransformOptions = {}
 ): string {
-  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-
-  if (cloudName && asset.publicId) {
-    const transforms: string[] = [
-      "f_auto",
-      `q_${options.quality ?? "auto:good"}`,
-    ];
-
-    if (options.width) transforms.push(`w_${options.width}`);
-    if (options.height) transforms.push(`h_${options.height}`);
-    if (options.crop) transforms.push(`c_${options.crop}`);
-
-    const cleanId = asset.publicId.replace(/^\/+/, "");
-    return `https://res.cloudinary.com/${cloudName}/image/upload/${transforms.join(",")}/${cleanId}`;
-  }
-
-  return asset.url;
+  return getBaseMediaUrl(asset);
 }

@@ -1,4 +1,4 @@
-import { getSql } from "@/lib/db";
+import { getSql, isDatabaseConfigured } from "@/lib/db";
 
 export interface CmsAdminConfig {
   adminPath: string;
@@ -105,7 +105,7 @@ export async function getCmsAdminConfig(): Promise<CmsAdminConfig> {
   const fallbackPath = getEnvFallbackAdminPath();
   const fallbackUsername = process.env.ADMIN_USERNAME || "nirbhaya-admin";
 
-  if (!process.env.DATABASE_URL && !process.env.DATABASE_URL_UNPOOLED) {
+  if (!isDatabaseConfigured()) {
     return {
       adminPath: fallbackPath,
       username: fallbackUsername,

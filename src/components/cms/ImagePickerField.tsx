@@ -93,7 +93,7 @@ export function ImagePickerField({
             ) : (
               <Upload className="h-3.5 w-3.5 text-[var(--neu-accent)]" />
             )}
-            <span>{uploading ? "Uploading..." : "Upload to Cloudinary"}</span>
+            <span>{uploading ? "Uploading..." : "Upload to S3"}</span>
             <input
               type="file"
               accept="image/*"
@@ -143,7 +143,7 @@ export function ImagePickerField({
               type="text"
               value={value.url}
               onChange={(e) => onChange({ ...value, url: e.target.value })}
-              placeholder="https://res.cloudinary.com/... or /images/..."
+              placeholder="https://...cloudfront.net/... or /images/..."
               className="w-full border border-[#C8C8C8] bg-white px-3 py-1.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none"
             />
           </div>
@@ -151,7 +151,7 @@ export function ImagePickerField({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label className="block text-[11px] font-semibold text-[#383838] mb-1">
-                Cloudinary Public ID (optional)
+                S3 Object Key (optional)
               </label>
               <input
                 type="text"
@@ -188,7 +188,7 @@ export function ImagePickerField({
           <div className="rounded-[28px] neu-surface max-w-3xl w-full max-h-[80vh] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-[var(--neu-rule)] px-6 py-4">
               <h4 className="font-sans text-sm font-semibold text-[var(--neu-ink)]">
-                Select Media Asset from Cloudinary Library
+                Select Media Asset from AWS S3 Library
               </h4>
               <button
                 type="button"

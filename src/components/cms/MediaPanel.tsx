@@ -71,11 +71,11 @@ export function MediaPanel({ onToast }: MediaPanelProps) {
       const res = await fetch("/api/cms/upload", { method: "POST", body: fd });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
-        onToast(data.error || "Cloudinary upload failed.", "error");
+        onToast(data.error || "AWS S3 upload failed.", "error");
         return;
       }
       setAltText("");
-      onToast("Image uploaded to Cloudinary and indexed.", "success");
+      onToast("Image uploaded to AWS S3 and indexed.", "success");
       reloadMedia();
     } finally {
       setUploading(false);
@@ -109,11 +109,11 @@ export function MediaPanel({ onToast }: MediaPanelProps) {
       <div className="bg-white border border-[#E0E0E0] p-5 space-y-4">
         <div>
           <h2 className="font-display text-xl font-semibold text-[#0A0A0A]">
-            Cloudinary Media Library
+            AWS S3 Media Library
           </h2>
           <p className="text-xs text-[#666666]">
             Upload high-resolution architectural renders, site photos and team
-            portraits directly to Cloudinary (`m2ns7bvs`).
+            portraits directly to AWS S3 &amp; CloudFront CDN.
           </p>
         </div>
 

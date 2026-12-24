@@ -1,0 +1,22 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - if command -v nvm >/dev/null 2>&1; then nvm install 22 && nvm use 22; else echo "nvm not found - using default Node"; fi
+        - node --version && npm --version
+        - npm install -g pnpm@12.6.0
+        - pnpm install --frozen-lockfile
+    build:
+      commands:
+        - export NEXT_TELEMETRY_DISABLED=1
+        - env | grep -E '^(NIRBHAYA_AWS_|NEXT_PUBLIC_|ADMIN_)' > .env.production || true
+        - pnpm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*

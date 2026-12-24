@@ -1,12 +1,15 @@
 import "dotenv/config";
-import dns from "node:dns";
 import fs from "node:fs";
 import path from "node:path";
-import { v2 as cloudinary } from "cloudinary";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import {
+  buildMediaCdnUrl,
+  detectImageDimensions,
+  getMediaBucketName,
+  getS3Client,
+} from "../src/lib/aws-media";
 
-dns.setDefaultResultOrder("ipv4first");
-
-export interface CloudinaryManifestEntry {
+export interface MediaManifestEntry {
   key: string;
   localPath: string;
   publicId: string;
@@ -17,10 +20,18 @@ export interface CloudinaryManifestEntry {
   folder: string;
 }
 
-export type CloudinaryManifest = Record<string, CloudinaryManifestEntry>;
+export type MediaManifest = Record<string, MediaManifestEntry>;
 
 const ROOT = process.cwd();
-const MANIFEST_PATH = path.join(ROOT, "scripts", "cloudinary-manifest.json");
+const MANIFEST_PATH = path.join(ROOT, "scripts", "media-manifest.json");
+
+const MIME_BY_EXT: Record<string, string> = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+};
 
 function sanitizeSlug(name: string): string {
   return name
@@ -33,20 +44,24 @@ function collectAssets(): Array<{
   key: string;
   absPath: string;
   relPath: string;
-  publicId: string;
+  s3Key: string;
   folder: string;
+  contentType: string;
+  format: string;
 }> {
   const items: Array<{
     key: string;
     absPath: string;
     relPath: string;
-    publicId: string;
+    s3Key: string;
     folder: string;
+    contentType: string;
+    format: string;
   }> = [];
 
   const imageExts = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif"]);
 
-  const scanFlatDir = (relDir: string, urlPrefix: string, cloudFolder: string) => {
+  const scanFlatDir = (relDir: string, urlPrefix: string, folder: string) => {
     const absDir = path.join(ROOT, relDir);
     if (!fs.existsSync(absDir)) return;
     const entries = fs.readdirSync(absDir, { withFileTypes: true });
@@ -54,13 +69,16 @@ function collectAssets(): Array<{
       if (!entry.isFile()) continue;
       const ext = path.extname(entry.name).toLowerCase();
       if (!imageExts.has(ext)) continue;
+      const normExt = ext === ".jpeg" ? ".jpg" : ext;
       const base = sanitizeSlug(path.basename(entry.name, ext));
       items.push({
         key: `${urlPrefix}/${entry.name}`,
         absPath: path.join(absDir, entry.name),
         relPath: path.join(relDir, entry.name),
-        publicId: `${cloudFolder}/${base}`,
-        folder: cloudFolder,
+        s3Key: `${folder}/${base}${normExt}`,
+        folder,
+        contentType: MIME_BY_EXT[ext] || "application/octet-stream",
+        format: normExt.slice(1),
       });
     }
   };
@@ -75,8 +93,10 @@ function collectAssets(): Array<{
       key: "project image/Ankit Dahal.jpeg",
       absPath: ankitPortrait,
       relPath: "project image/Ankit Dahal.jpeg",
-      publicId: "nirbhaya/team/ankit-dahal",
+      s3Key: "nirbhaya/team/ankit-dahal.jpg",
       folder: "nirbhaya/team",
+      contentType: "image/jpeg",
+      format: "jpg",
     });
   }
 
@@ -84,27 +104,11 @@ function collectAssets(): Array<{
 }
 
 async function main() {
-  const cloudName =
-    process.env.CLOUDINARY_CLOUD_NAME ||
-    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
-
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error(
-      "Missing Cloudinary credentials in .env (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET)"
-    );
-  }
-
-  cloudinary.config({
-    cloud_name: cloudName,
-    api_key: apiKey,
-    api_secret: apiSecret,
-    secure: true,
-  });
+  const bucket = getMediaBucketName();
+  const s3 = getS3Client();
 
   const force = process.argv.includes("--force");
-  let manifest: CloudinaryManifest = {};
+  let manifest: MediaManifest = {};
   if (!force && fs.existsSync(MANIFEST_PATH)) {
     try {
       manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
@@ -114,7 +118,7 @@ async function main() {
   }
 
   const assets = collectAssets();
-  console.log(`Found ${assets.length} assets to process for Cloudinary folder 'nirbhaya'.`);
+  console.log(`Found ${assets.length} assets to process for S3 bucket '${bucket}'.`);
 
   for (const asset of assets) {
     if (!force && manifest[asset.key]?.secureUrl && manifest[asset.key]?.publicId) {
@@ -122,26 +126,31 @@ async function main() {
       continue;
     }
 
-    const res = await cloudinary.uploader.upload(asset.absPath, {
-      public_id: asset.publicId,
-      overwrite: true,
-      resource_type: "image",
-      invalidate: true,
-    });
+    const body = fs.readFileSync(asset.absPath);
+    await s3.send(
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: asset.s3Key,
+        Body: body,
+        ContentType: asset.contentType,
+        CacheControl: "public, max-age=31536000, immutable",
+      })
+    );
+
+    const dims = detectImageDimensions(body, asset.contentType);
+    const cdnUrl = buildMediaCdnUrl(asset.s3Key);
 
     manifest[asset.key] = {
       key: asset.key,
       localPath: asset.relPath,
-      publicId: res.public_id,
-      secureUrl: res.secure_url,
-      width: res.width,
-      height: res.height,
-      format: res.format,
+      publicId: asset.s3Key,
+      secureUrl: cdnUrl,
+      width: dims.width,
+      height: dims.height,
+      format: asset.format,
       folder: asset.folder,
     };
-    console.log(
-      `  [uploaded] ${asset.key} -> ${res.public_id} (${res.width}x${res.height})`
-    );
+    console.log(`  [uploaded] ${asset.key} -> ${asset.s3Key} (${dims.width}x${dims.height})`);
   }
 
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n", "utf8");

@@ -16,7 +16,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const DEFAULT_OG_ASSET: MediaAsset = {
   url: "/images/hero-birtamode-duplex.jpg",
-  publicId: "nirbhaya/images/hero-birtamode-duplex",
+  publicId: "nirbhaya/images/hero-birtamode-duplex.jpg",
   alt: "Modern duplex residence designed by Nirbhaya Geotech in Birtamode, Jhapa",
   width: 1920,
   height: 1080,
@@ -24,7 +24,7 @@ export const DEFAULT_OG_ASSET: MediaAsset = {
 
 const LOGO_ASSET: MediaAsset = {
   url: "/brand/logo-mark.png",
-  publicId: "nirbhaya/brand/logo-mark",
+  publicId: "nirbhaya/brand/logo-mark.png",
   alt: "Nirbhaya Geotech Engineering Company Pvt. Ltd.",
   width: 512,
   height: 432,

@@ -1,10 +1,7 @@
-import dns from "node:dns";
 import { NextRequest, NextResponse } from "next/server";
 import { requireCmsSession } from "@/lib/auth";
-import { getConfiguredCloudinary } from "@/lib/cloudinary-server";
+import { uploadImageToS3 } from "@/lib/aws-media";
 import { getSql } from "@/lib/db";
-
-dns.setDefaultResultOrder("ipv4first");
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 
@@ -51,12 +48,11 @@ export async function POST(req: NextRequest) {
     }
 
     const buf = Buffer.from(await file.arrayBuffer());
-    const dataUri = `data:${file.type};base64,${buf.toString("base64")}`;
-    const cloudinary = getConfiguredCloudinary();
-
-    const uploaded = await cloudinary.uploader.upload(dataUri, {
+    const uploaded = await uploadImageToS3({
+      buffer: buf,
+      contentType: file.type,
       folder,
-      resource_type: "image",
+      originalName: file.name || "asset.jpg",
     });
 
     const finalAlt =
@@ -69,9 +65,9 @@ export async function POST(req: NextRequest) {
       INSERT INTO media_assets (
         cloudinary_public_id, secure_url, width, height, format, alt_text, folder
       ) VALUES (
-        ${uploaded.public_id}, ${uploaded.secure_url},
-        ${uploaded.width || 1200}, ${uploaded.height || 800},
-        ${uploaded.format || "jpg"}, ${finalAlt}, ${folder}
+        ${uploaded.key}, ${uploaded.url},
+        ${uploaded.width}, ${uploaded.height},
+        ${uploaded.format}, ${finalAlt}, ${folder}
       )
       ON CONFLICT (cloudinary_public_id) DO UPDATE SET
         secure_url = EXCLUDED.secure_url,
@@ -102,7 +98,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("POST /api/cms/upload error:", err);
     return NextResponse.json(
-      { error: "Failed to upload image to Cloudinary." },
+      { error: "Failed to upload image to AWS S3." },
       { status: 500 }
     );
   }
