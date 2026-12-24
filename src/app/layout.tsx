@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cinzel, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
+import Script from "next/script";
 import { preconnect, prefetchDNS } from "react-dom";
 import { DEFAULT_OG_ASSET, resolveOgImageUrl, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -101,6 +102,7 @@ export default function RootLayout({
     preconnect(mediaCdnUrl, { crossOrigin: "anonymous" });
     prefetchDNS(mediaCdnUrl);
   }
+  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
   return (
     <html
@@ -109,6 +111,20 @@ export default function RootLayout({
       className={`${cinzel.variable} ${sourceSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#0A0A0A] font-sans selection:bg-[#E10600] selection:text-white">
+        {gaMeasurementId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaMeasurementId}');`}
+            </Script>
+          </>
+        ) : null}
         {children}
       </body>
     </html>
